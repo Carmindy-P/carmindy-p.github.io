@@ -7,6 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Carmindy's creative technology portfolio featuring art, animation, games, projects, and computer science experience.">
     <meta name="theme-color" content="#65419B">
+    <link rel="icon" href="images/character.png">
     <title>Carmindy | Creative Portfolio</title>
 
     <style>
@@ -1421,7 +1422,111 @@
         font-size: 2rem;
     }
 }
+
+        /* PROFILE PHOTO (container fix — was unstyled on desktop) */
+        .profile-photo {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 10px;
+        }
+
+        /* CHARACTER SHEET — personality & lore entries (was unstyled) */
+        .character-personality { margin-top: 10px; }
+
+        .personality-entry {
+            background: rgba(255, 255, 255, 0.55);
+            border-left: 4px solid #b18bdc;
+            border-radius: 8px;
+            padding: 12px 18px;
+            margin: 12px 0;
+        }
+
+        .personality-entry h4 {
+            color: #8055ad;
+            margin: 0 0 8px;
+            font-size: 1rem;
+        }
+
+        .personality-entry p { margin: 6px 0; line-height: 1.6; }
+
+        /* CONTACT PAGE */
+        #contact { max-width: 850px; margin: auto; }
+
+        .contact-intro {
+            text-align: center;
+            color: #6f6087;
+            line-height: 1.7;
+            margin: 0 auto 2.5rem;
+            max-width: 620px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .contact-card {
+            display: block;
+            padding: 1.6rem 1.2rem;
+            border: 1px solid #e5d8f4;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.78);
+            text-align: center;
+            text-decoration: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(111, 76, 160, 0.16);
+        }
+
+        .contact-card i {
+            font-size: 2rem;
+            color: #7952a3;
+            display: block;
+            margin-bottom: 0.7rem;
+        }
+
+        .contact-card strong {
+            display: block;
+            color: #68448f;
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-card span { font-size: 0.85rem; color: #897b9b; }
+
+        /* RESUME PDF DOWNLOAD BUTTON */
+        .resume-download { text-align: center; margin: -1rem 0 2.5rem; }
+
+        .resume-download a {
+            display: inline-block;
+            background: linear-gradient(135deg, #65419B, #8057B7);
+            color: #fff;
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(101, 65, 155, 0.25);
+        }
+
+        .resume-download a:hover { filter: brightness(1.12); }
+
+        /* PRINT — save a clean resume PDF via Ctrl/Cmd+P */
+        @media print {
+            header, footer, .resume-download, .character-sheet-trigger {
+                display: none !important;
+            }
+
+            main { position: static; overflow: visible; padding: 0; }
+            .page { display: none; }
+            #resume { display: block !important; max-width: 100%; }
+
+            .resume-section { box-shadow: none; break-inside: avoid; }
+        }
     </style>
+<base target="_blank">
 <base target="_blank">
 </head>
 
@@ -1441,6 +1546,7 @@
             <button type="button" onclick="showPage('resume', this)">Resume</button>
             <button type="button" onclick="showPage('transcript', this)">Transcript</button>
             <button type="button" onclick="showPage('writing', this)">Writing</button>
+            <button type="button" onclick="showPage('contact', this)">Contact</button>
         </nav>
     </header>
 
@@ -1835,6 +1941,7 @@
      <img
     src="images/art/art1.jpg"
     data-title="Solar Eclipse"
+    alt="Solar Eclipse"
     onclick="openArt(this)"
     tabindex="0"
     role="button"
@@ -1843,6 +1950,7 @@
        <img
     src="images/art/art2.jpg"
     data-title="3D Sunchair"
+    alt="3D Sunchair"
     onclick="openArt(this)"
     tabindex="0"
     role="button"
@@ -1851,6 +1959,7 @@
        <img
     src="images/art/art3.jpg"
     data-title="Kai'm Graveson"
+    alt="Kai'm Graveson"
     onclick="openArt(this)"
     tabindex="0"
     role="button"
@@ -1859,6 +1968,7 @@
         <img
     src="images/art/art4.jpg"
     data-title="3D Duck"
+    alt="3D Duck"
     onclick="openArt(this)"
     tabindex="0"
     role="button"
@@ -1867,6 +1977,7 @@
        <img
     src="images/art/art5.jpg"
     data-title="Wasteland"
+    alt="Wasteland"
     onclick="openArt(this)"
     tabindex="0"
     role="button"
@@ -1875,6 +1986,7 @@
        <img
     src="images/art/art6.jpg"
     data-title="3D Ship Model"
+    alt="3D Ship Model"
     onclick="openArt(this)"
     tabindex="0"
     role="button"
@@ -1882,6 +1994,7 @@
        <img
     src="images/art/art7.jpg"
     data-title="3D Siren"
+    alt="3D Siren"
     onclick="openArt(this)"
     tabindex="0"
     role="button"
@@ -1890,6 +2003,7 @@
         <img
     src="images/art/art8.jpg"
     data-title="3D Crate"
+    alt="3D Crate"
     onclick="openArt(this)"
     tabindex="0"
     role="button"
@@ -1897,6 +2011,7 @@
        <img
     src="images/art/art9.jpg"
     data-title="Minecraft Medieval House"
+    alt="Minecraft Medieval House"
     onclick="openArt(this)"
     tabindex="0"
     role="button"
@@ -1904,6 +2019,7 @@
       <img
     src="images/art/art10.jpg"
     data-title="Västerbron"
+    alt="Västerbron"
     onclick="openArt(this)"
     tabindex="0"
     role="button"
@@ -1912,6 +2028,7 @@
          <img
     src="images/art/art11.jpg"
     data-title="Angel of Chaos"
+    alt="Angel of Chaos"
     onclick="openArt(this)"
     tabindex="0"
     role="button"
@@ -1920,6 +2037,7 @@
          <img
     src="images/art/art12.jpg"
     data-title="L'manburg"
+    alt="L'manburg"
     onclick="openArt(this)"
     tabindex="0"
     role="button"
@@ -1927,6 +2045,7 @@
  <img
     src="images/art/art13.jpg"
     data-title="Falling Down"
+    alt="Falling Down"
     onclick="openArt(this)"
     tabindex="0"
     role="button"
@@ -1935,6 +2054,7 @@
          <img
     src="images/art/art14.jpg"
     data-title="Snape"
+    alt="Snape"
     onclick="openArt(this)"
     tabindex="0"
     role="button"
@@ -1942,6 +2062,7 @@
  <img
     src="images/art/art15.jpg"
     data-title="Cat"
+    alt="Cat"
     onclick="openArt(this)"
     tabindex="0"
     role="button"
@@ -1949,6 +2070,7 @@
     <img
     src="images/art/art16.jpg"
     data-title="Undertale Comic"
+    alt="Undertale Comic"
     onclick="openArt(this)"
     tabindex="0"
     role="button"
@@ -1956,6 +2078,7 @@
          <img
     src="images/art/art17.jpg"
     data-title="Gas Station"
+    alt="Gas Station"
     onclick="openArt(this)"
     tabindex="0"
     role="button"
@@ -1963,6 +2086,7 @@
  <img
     src="images/art/art18.jpg"
     data-title="In a Cave"
+    alt="In a Cave"
     onclick="openArt(this)"
     tabindex="0"
     role="button"
@@ -1971,6 +2095,7 @@
   <img
     src="images/art/art19.jpg"
     data-title="Tag!"
+    alt="Tag!"
     onclick="openArt(this)"
     tabindex="0"
     role="button"
@@ -1978,6 +2103,7 @@
  <img
     src="images/art/art20.jpg"
     data-title="General Golde Lyran"
+    alt="General Golde Lyran"
     onclick="openArt(this)"
     tabindex="0"
     role="button"
@@ -2045,6 +2171,7 @@
 <div class="animation-card">
     <img src="images/animations/animation13.gif" data-title="Walk" alt="Walk animation" onclick="openAnimation(this)" tabindex="0" role="button">
 </div>
+    </div>
 </section>
         <section id="projects" class="page">
     <h1>Projects</h1>
@@ -2280,19 +2407,16 @@
 
     </div> <!-- END POETRY SECTION -->
 
-</section>
-    </div>
+        <!-- STORIES & POEMS (inside the Writing page) -->
 
-    <!-- THE JUNKYARD -->
+        <!-- THE JUNKYARD -->
     <article id="junkyard" class="story-content" hidden>
         <button type="button" onclick="hideStories()">← Back to Writing</button>
         <h2>The Junkyard</h2>
         <p class="story-genre">Literary Fiction</p>
 
         <div class="story-text">
-            The Junkyard
-
-I stroll along the carpeted aisle, its rough face covered in the grime of a thousand places.  As I go along from row to row, I tap each seat, creating a metronome.  
+            I stroll along the carpeted aisle, its rough face covered in the grime of a thousand places.  As I go along from row to row, I tap each seat, creating a metronome.  
 Tap.
 Tap. 
 Tap.
@@ -2301,7 +2425,7 @@ The rusty metal beneath the carpet creaks and shifts. There was nothing left but
 I imagine a time when the car was full of people, waiting for their next stop. Some of them held on to the metal bars that overhung the small space. Others sat on the old hardback seats. Each person had a story. Each story left its mark. From the stained carpet to the gum under the seats, this was a house of history. 
 The metal walls were rusted, crumbling into dust. But the remains of little scribbles, made by young rebellious artists, remained bright and bold amongst the dirt. The security lights flickered outside the windows, warning everyone that this belongs in the dark, in the junkyard, at night. A small, faded poster on the wall tries to peel off in the wind. It advertised pest control, which this place so desperately needed. Pellets and droppings of small creatures are left in the corners of each row of seats. 
 I walk off the carpet to the end of the room, where a metal door lays off its hinges. When I cross the precipice of the doorway, the whole subway car shifts ever so slightly. This is where the two cars once met—in the engine room ahead. It was where good people lived, worked, suffered, and laughed. I wondered how it would feel to be a subway conductor and to step foot into that room. To guide so many people daily to their destinations. Alas, the locked door remained steadfast, hiding its secrets from the world, not budging even to the strongest of pushes. 
-So, I jumped. I roll off the subway car and into the rusted junk below. I turn to look at the subway can once more.  
+So, I jumped. I roll off the subway car and into the rusted junk below. I turn to look at the subway car once more.  
 This car, which carried so many memories, was now left isolated and abandoned in an old junkyard. The people who it diligently served discarded it without a second thought as soon as it could no longer work. I wish I could fix the car and put it back on the line. Give it a new life and a new purpose. But that will never happen.
 I back up slowly, trying to find the perfect camera angle. In this purgatory that the car lives in and suffers in—devoured by rust and time—the car slowly dies; it is forgotten. To give it solace, I took a picture. A subway car abandoned by the world will not make its return yet. When I share it with the world, it will be forever in the memories of those who behold the photo. 
 I then turn to face all the other treasures placed in this purgatory, waiting to be torn apart and melted down. 
@@ -2313,7 +2437,7 @@ I will never know. What I see here is the remains of what was. Nothing more, not
 I take two quarters out of my pocket—the ones I found in the subway car—and hold them up to the moonlight. Then, I squatted down to look the car in the face. Over its dilapidated and distorted eyes, I placed the coins heads up—one on each blinker. I stand back up, dusting the dirt off my clothes. Holding the camera up, I snap a picture, cementing its life in the photo forever.  
 Slowly, I move on to the next victim of human wastefulness, a small pink bike. 
 The bike was curved just slightly on the side, its tires flat and dirty. The little bike still had its training wheels, its life cut off too quickly. The little pink bell was laid to the side, its voice separated from its body. Underneath it lay the remains of other bikes, older bikes. Tires, handles, and brakes are scattered like ashes around the bike. The young bike still had its polish—it still looked fresh and new. 
-The poor bike. I knew it wouldn't be spared; no more can be given from the cruel hands of fate. Love wins the game of life, but fate reigns over all. It's time was nigh; it lay in stone long before it knew it could live. It was far too young for this frightening place, yet too late to be saved. I took a picture of the bike and left the solemn grave. 
+The poor bike. I knew it wouldn't be spared; no more can be given from the cruel hands of fate. Love wins the game of life, but fate reigns over all. Its time was nigh; it lay in stone long before it knew it could live. It was far too young for this frightening place, yet too late to be saved. I took a picture of the bike and left the solemn grave. 
 Climbing over the tall fence that trapped these souls within, I return to the land of the living.
 I will be the one to remember and share their stories. In my camera lies what is left—a memorial to their brave lives. 
      This will be written on their headstones:  
@@ -2334,8 +2458,6 @@ They may be gone—discarded by the ones they left behind. But their stories wil
         <p class="story-genre">Literary Fiction / Allegory</p>
 
         <div class="story-text">
-Grandfather
-
 My grandfather always told me that if I was ever frustrated with the world, I should scream it to the sun.  
 He said whenever the world tried to crush me, I should stick my tongue out and tease the dirt.  
 My grandfather would say, holding me in his warm arms after another hard day at school, that whenever I feel sad, I should cry my heart out to the wood and rot it with my tears. 
@@ -2387,7 +2509,6 @@ And I burn the rain in my grandfather’s name.
 
         <div class="story-text">
 
-Checkmate
 The crowd of flashing lights and scribbling pens fell into an eerie stillness.
 Expectations soared as correspondents eagerly awaited the politician’s address, hoping for clarity on the rumors tarnishing his reputation. Instead, the politician released a revelation—an elaborate record leaked from classified files, disclosing transactions with adversaries.
 In the public eye, the politician had always demonstrated integrity throughout his tenure. He was known for speaking the truth—but this truth was unsettling. 
@@ -2675,9 +2796,7 @@ But that boy no longer existed. No one in that picture did.
         <p class="story-genre">Supernatural Horror</p>
 
         <div class="story-text">
-        Feed the Birds
-
-The lanyard landed on the concrete with a plastic clack. The laminated badge stared up at him: Peter McCain, Security Guard. Now it might as well have read unemployed. Peter sighed, shifting to look at his scuffed red boots, coins clanking in his pocket from tips that day. The park was old, petrichor wafting in the thick air. A deep mist rising from the dimly lit grass. A lonesome pond stood placid in the central square, a few geese hissing about. Not a person in sight.
+        The lanyard landed on the concrete with a plastic clack. The laminated badge stared up at him: Peter McCain, Security Guard. Now it might as well have read unemployed. Peter sighed, shifting to look at his scuffed red boots, coins clanking in his pocket from tips that day. The park was old, petrichor wafting in the thick air. A deep mist rising from the dimly lit grass. A lonesome pond stood placid in the central square, a few geese hissing about. Not a person in sight.
 
 Peter walked a few more steps before sitting with a creak, his weight shifting on the planks of the old bench. In front of him was an old wooden sign post, leaning like Pisa against a coin slotted bird feeder. The bleeding font worn from ages of weather read, ‘Do not feed the birds.’ The wind blew gently against the sign, swinging faintly. The old bird feeder had cracked glass, mossy wood, and a rusted opening. He doubted it would actually work.
 
@@ -2945,9 +3064,7 @@ It was a beautiful day outside. One child dragged their mother to the bird feede
         <p class="story-genre">Historical Fiction</p>
 
         <div class="story-text">
- The Burned
-
-“Brother, we need to leave,” Achrayut begs, “It is no longer safe here.” Gideon laughs as he helps me gather my things for the day. “Please, brother. As the eldest, I know best. We stay here, in our home, that we earned with our own money.” Gideon glares at my brother, sorrow in his eyes. “Do you know how hard we worked for this life—I worked for this life? We were orphans, on the street. Now that we finally have a home, you want to abandon it? For a threat that won’t even reach our small town.”
+ “Brother, we need to leave,” Achrayut begs, “It is no longer safe here.” Gideon laughs as he helps me gather my things for the day. “Please, brother. As the eldest, I know best. We stay here, in our home, that we earned with our own money.” Gideon glares at my brother, sorrow in his eyes. “Do you know how hard we worked for this life—I worked for this life? We were orphans, on the street. Now that we finally have a home, you want to abandon it? For a threat that won’t even reach our small town.”
  Achrayut holds up the newspaper for the day. “ Look! They are calling for the killing of Jews! We are Jewish! Brother, please! We need to flee this cursed country. Leave Germany!” Desperately, he points towards me. “For our brother. He’s too young to go through this!”
  Gideon laughs. “Please, you are just a coward. We fight for our land. Like I said, the soldiers aren’t going to come this far.” I wish my brothers would stop fighting. This has been a cause for tension in the whole town. Everywhere I go, non-Jews and Jews are fighting. They are being kicked out of establishments, beaten, and refused food. The only kind people left are the sweet store owners, the baker, and a few of the elders. 
 They say that I am too young to understand, but I understand perfectly well. Most people don’t want us here.
@@ -3080,7 +3197,7 @@ Your toxic DNA
 Doesn't need to replicate
 You know I'm right
 Let me give you a diagnoses
-Your a tumor
+You're a tumor
 A cancer
 Caught by Apoptosis
 A blister
@@ -3093,7 +3210,7 @@ Pop-pop-poptosis
 So hot you'll boil
 And you'll turn to fragments
 I'd try to fix you
-But your just too broken
+But you're just too broken
 So I'm coming at you like I'm apoptosis
 A
 pop-pop-pop tosis
@@ -3148,7 +3265,6 @@ Or be left lonely forever.
     <p class="story-genre">Experimental / Sound Poetry</p>
 
     <div class="story-text">
-Chaos Gets Hurt
 Showered by Billiams
 Bods of writing
 Chaos gets hurt
@@ -3213,7 +3329,8 @@ Unsure of which side to fight
 Right?”
     </div>
 </article>
-</section>
+
+    </section> <!-- END #writing page -->
 
         
 <section id="resume" class="page">
@@ -3221,6 +3338,11 @@ Right?”
     <p class="resume-intro">
         Education, professional experience, and technical skills.
     </p>
+
+    <div class="resume-download">
+        <!-- Save your resume page as resume.pdf and keep it next to index.html -->
+        <a href="resume.pdf" download>⬇ Download PDF Resume</a>
+    </div>
 
     <div class="resume-section">
         <h2>Education</h2>
@@ -3466,9 +3588,48 @@ Right?”
     </p>
 </div>
         </div>
-    </div>
 </section>
 
+
+
+<section id="contact" class="page">
+    <h1>Contact</h1>
+
+    <p class="contact-intro">
+        Want to collaborate, hire me, or just say hello?
+        I would love to hear from you.
+    </p>
+
+    <div class="contact-grid">
+        <!-- TODO: replace the email below with your real address -->
+        <a class="contact-card" href="mailto:carmindy.work@gmail.com">
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+            <strong>Email</strong>
+            <span>carmindy.work@gmail.com</span>
+        </a>
+
+        <a class="contact-card" href="https://www.linkedin.com/in/carmindy-phillips-7a112b333"
+           target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+            <strong>LinkedIn</strong>
+            <span>Carmindy Phillips</span>
+        </a>
+
+        <a class="contact-card" href="https://github.com/Carmindy-P"
+           target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
+            <strong>GitHub</strong>
+            <span>Carmindy-P</span>
+        </a>
+
+        <a class="contact-card" href="https://www.instagram.com/carmindy_creates/"
+           target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+            <strong>Instagram</strong>
+            <span>@carmindy_creates</span>
+        </a>
+    </div>
+</section>
 
     </main>
 
@@ -3700,8 +3861,12 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 function updateDuolingoStreak() {
+    // Streak count on the last day you confirmed it in the app.
+    // Update these two values whenever you check your real streak —
+    // the counter never claims days beyond your last confirmation.
     const startingStreak = 1185;
     const lastConfirmedDate = "2026-12-28";
+    const maxConfirmedStreak = 1185;
 
     const startDate = new Date(lastConfirmedDate + "T00:00:00");
     const today = new Date();
@@ -3712,11 +3877,14 @@ function updateDuolingoStreak() {
         today.getDate()
     );
 
-    const elapsedDays = Math.floor(
+    const elapsedDays = Math.max(0, Math.floor(
         (todayDate - startDate) / (1000 * 60 * 60 * 24)
-    );
+    ));
 
-    const currentStreak = startingStreak + elapsedDays;
+    const currentStreak = Math.min(
+        startingStreak + elapsedDays,
+        maxConfirmedStreak
+    );
 
     document.getElementById("duo-streak").textContent =
         currentStreak.toLocaleString();
@@ -3827,7 +3995,7 @@ document.addEventListener("DOMContentLoaded", updateDuolingoStreak);
 <h3>Legendary Achievements</h3>
 
 <div class="streak-achievement">
-    <div class="streak-owl"></div>
+    <div class="streak-owl">🦉</div>
 
     <div class="streak-info">
         <span class="streak-label">DUOLINGO STREAK</span>
@@ -3836,6 +4004,7 @@ document.addEventListener("DOMContentLoaded", updateDuolingoStreak);
             <span class="streak-days">DAYS</span>
         </div>
         <p>Daily language-learning dedication.</p>
+        <p class="streak-subtitle">Confirmed through December 28, 2026</p>
     </div>
 </div>
             <p class="character-sheet-footer">
@@ -3853,7 +4022,7 @@ document.addEventListener("DOMContentLoaded", updateDuolingoStreak);
 
     <div class="personality-entry">
         <h4>♡ Likes & Dislikes</h4>
-        <p><strong>Likes:</strong> Minecract, Geese, Bees, Purple, Macaroni and Cheese, Language</p>
+        <p><strong>Likes:</strong> Minecraft, Geese, Bees, Purple, Macaroni and Cheese, Language</p>
         <p><strong>Dislikes:</strong> Gluten</p>
     </div>
 
