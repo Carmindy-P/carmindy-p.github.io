@@ -2,38 +2,3881 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Creative Portfolio</title>
+    <meta name="description" content="Carmindy's creative technology portfolio featuring art, animation, games, projects, and computer science experience.">
+    <meta name="theme-color" content="#65419B">
+    <title>Carmindy | Creative Portfolio</title>
 
     <style>
-        body {
-            margin: 0;
-            min-height: 100vh;
-            background-color: #E9DDFB;
-            font-family: Arial, sans-serif;
+        /* PROJECT GALLERY */
+
+.projects-intro {
+    max-width: 700px;
+    margin: 0 auto 2rem;
+    text-align: center;
+    color: #6f6087;
+    line-height: 1.7;
+}
+
+.project-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    max-width: 1050px;
+    margin: 2rem auto;
+}
+
+.project-card {
+    padding: 1.6rem;
+    border: 1px solid #e5d8f4;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.78);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 28px rgba(111, 76, 160, 0.16);
+}
+
+.project-card h2 {
+    color: #68448f;
+    margin: 0.7rem 0;
+}
+
+.project-category {
+    color: #a17bc2;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.project-card p {
+    color: #62576e;
+    line-height: 1.7;
+}
+
+.project-card a {
+    display: inline-block;
+    margin-top: 0.7rem;
+    color: #7952a3;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.project-card a:hover {
+    color: #b078d1;
+    text-decoration: underline;
+}
+        * {
+            box-sizing: border-box;
         }
 
-        .welcome {
-            min-height: 100vh;
+        body {
+            margin: 0;
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            background: #E9DDFB;
+            color: #58358B;
+        }
+
+        /* TOP NAVIGATION */
+
+        .skip-link {
+            position: fixed;
+            left: 12px;
+            top: -60px;
+            z-index: 2000;
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: #FFFBFF;
+            color: #58358B;
+            font-weight: 700;
+        }
+
+        .skip-link:focus {
+            top: 10px;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background: #65419B;
             display: flex;
-            flex-direction: column;
-            justify-content: center;
             align-items: center;
-            text-align: center;
+            justify-content: space-between;
+            padding: 0 28px;
+            gap: 18px;
+            z-index: 1000;
+            box-shadow: 0 4px 18px rgba(45, 25, 75, .16);
+        }
+.character-icon {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    margin-right: auto;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.character-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+        .navigation {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            min-width: 0;
+        }
+
+        .navigation button {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            padding: 10px 4px;
+            white-space: nowrap;
+            font: inherit;
+            font-size: 15px;
+            transition: color .2s ease, opacity .2s ease;
+        }
+
+        .navigation button:hover,
+        .navigation button.active {
+            color: #E9DDFB;
+            text-decoration: underline;
+            text-underline-offset: 6px;
+        }
+
+        /* MAIN CONTENT */
+
+        main {
+            position: fixed;
+            top: 80px;
+            bottom: 65px;
+            width: 100%;
+            overflow-y: auto;
+            padding: 38px 40px 48px;
+            scroll-behavior: smooth;
+        }
+
+        .page {
+            display: none;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .page.active {
+            display: block;
+            animation: page-enter .28s ease both;
+        }
+
+        @keyframes page-enter {
+            from { opacity: 0; transform: translateY(7px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        :focus-visible {
+            outline: 3px solid #B184D9;
+            outline-offset: 3px;
+        }
+
+        button:focus-visible, a:focus-visible, summary:focus-visible {
+            border-radius: 6px;
         }
 
         h1 {
+            text-align: center;
+            font-size: 42px;
             color: #65419B;
-            font-size: 56px;
         }
+
+        h2 {
+            color: #8057B7;
+        }
+
+        /* PROFILE PHOTO */
+
+       .profile-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+        /* ABOUT ME */
+
+        .about {
+            max-width: 750px;
+            margin: 40px auto;
+            padding: 30px;
+            background: #F8F1FF;
+            border-radius: 20px;
+            line-height: 1.7;
+        }
+
+        /* BOTTOM SOCIAL BAR */
+
+        footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 65px;
+            background: #65419B;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 35px;
+            z-index: 1000;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        footer a:hover {
+            color: #E9DDFB;
+        }
+
+/* TRANSCRIPT PAGE */
+
+#transcript {
+    max-width: 1000px;
+    margin: auto;
+    padding-bottom: 45px;
+}
+
+#transcript h1 {
+    font-size: 46px;
+    text-align: center;
+    color: #65419B;
+    margin-bottom: 8px;
+}
+
+.transcript-subtitle {
+    text-align: center;
+    color: #906AB8;
+    margin-bottom: 28px;
+    letter-spacing: 1px;
+}
+
+.transcript-notice {
+    background: #F5ECFF;
+    border: 1px solid #D7BFF1;
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    color: #65419B;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+}
+
+.transcript-notice p {
+    font-weight: normal;
+    letter-spacing: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+.transcript-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.transcript-stats div {
+    background: linear-gradient(135deg, #FFFFFF, #F1E5FF);
+    border: 1px solid #E0CEF4;
+    border-radius: 16px;
+    padding: 18px 10px;
+    text-align: center;
+}
+
+.transcript-stats strong {
+    display: block;
+    font-size: 28px;
+    color: #65419B;
+}
+
+.transcript-stats span {
+    display: block;
+    color: #8057B7;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.transcript-note {
+    text-align: center;
+    color: #8057B7;
+    margin: 28px 0 18px;
+}
+
+.semester {
+    background: #FBF8FF;
+    border: 1px solid #DCC9F2;
+    border-radius: 16px;
+    margin: 15px 0;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(88, 53, 139, .07);
+}
+
+.semester > summary {
+    cursor: pointer;
+    padding: 20px 24px;
+    color: #65419B;
+    font-size: 19px;
+    font-weight: bold;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.semester > summary::-webkit-details-marker {
+    display: none;
+}
+
+.semester > summary::before {
+    content: "＋";
+    color: #A77BD1;
+    margin-right: 8px;
+}
+
+.semester[open] > summary::before {
+    content: "−";
+}
+
+.semester > summary span {
+    font-size: 12px;
+    font-weight: normal;
+    color: #906AB8;
+    text-align: right;
+}
+
+.course-list {
+    padding: 0 18px 15px;
+}
+
+.course {
+    background: white;
+    border: 1px solid #E9DDFB;
+    border-radius: 12px;
+    margin: 10px 0;
+    overflow: hidden;
+}
+
+.course > summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 15px;
+    color: #58358B;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.course > summary::-webkit-details-marker {
+    display: none;
+}
+
+.course > summary::after {
+    content: "⌄";
+    color: #A77BD1;
+    font-size: 18px;
+}
+
+.course[open] > summary::after {
+    content: "⌃";
+}
+
+.course > summary span {
+    color: #906AB8;
+    font-size: 12px;
+    font-weight: normal;
+    white-space: nowrap;
+}
+
+.course p {
+    padding: 0 18px 16px;
+    margin: 0;
+    color: #725394;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.in-progress {
+    border-color: #B184D9;
+    background: #F8F1FF;
+}
+
+.transcript-total {
+    background: linear-gradient(135deg, #F5ECFF, #FFFBFF);
+    border: 1px solid #D7BFF1;
+    border-radius: 20px;
+    padding: 25px;
+    margin-top: 30px;
+}
+
+.transcript-total h2 {
+    color: #65419B;
+    margin-top: 0;
+}
+
+.transcript-total div {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #E3D2F7;
+    color: #725394;
+}
+
+.transcript-total strong {
+    color: #65419B;
+}
+
+.transcript-total p {
+    color: #8057B7;
+    margin-bottom: 0;
+    text-align: center;
+}
+
+.catalog-credit {
+    color: #906AB8;
+    font-size: 12px;
+    text-align: center;
+    line-height: 1.6;
+    margin-top: 25px;
+}
+
+.catalog-credit a {
+    color: #65419B;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    #transcript h1 {
+        font-size: 34px;
+    }
+
+    .transcript-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .semester > summary {
+        font-size: 15px;
+        padding: 16px;
+    }
+
+    .course > summary {
+        font-size: 13px;
+        flex-wrap: wrap;
+    }
+
+    .course > summary span {
+        width: 100%;
+    }
+}
+
+/* RESUME PAGE */
+
+#resume {
+    max-width: 1000px;
+    padding-bottom: 35px;
+}
+
+#resume > h1 {
+    font-size: 48px;
+    margin-bottom: 8px;
+    background: linear-gradient(90deg, #65419B, #B184D9);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.resume-intro {
+    text-align: center;
+    color: #8057B7;
+    font-size: 16px;
+    letter-spacing: 1px;
+    margin-bottom: 40px;
+}
+
+.resume-section {
+    position: relative;
+    background: linear-gradient(135deg, #FFFBFF, #F5ECFF);
+    border: 1px solid rgba(128, 87, 183, 0.18);
+    border-radius: 24px;
+    padding: 30px 35px;
+    margin: 28px auto;
+    box-shadow: 0 8px 24px rgba(88, 53, 139, 0.10);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.resume-section:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(88, 53, 139, 0.16);
+}
+
+.resume-section h2 {
+    font-size: 25px;
+    margin-top: 0;
+    margin-bottom: 25px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #E3D2F7;
+    color: #65419B;
+}
+
+.resume-section h2::before {
+    content: "✦ ";
+    color: #B184D9;
+}
+
+.resume-item {
+    position: relative;
+    padding: 5px 0 20px 22px;
+    margin: 0 0 18px 5px;
+    border-left: 3px solid #D9C1F3;
+}
+
+.resume-item:last-child {
+    border-left-color: transparent;
+    margin-bottom: 0;
+}
+
+.resume-item::before {
+    content: "";
+    position: absolute;
+    left: -8px;
+    top: 8px;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #986AC8;
+    border: 2px solid #F8F1FF;
+}
+
+.resume-item h3 {
+    color: #58358B;
+    font-size: 18px;
+    margin: 0 0 6px;
+}
+
+.resume-meta {
+    color: #906AB8;
+    font-size: 14px;
+    font-style: italic;
+    line-height: 1.6;
+    margin: 4px 0 12px;
+}
+
+.resume-item ul {
+    padding-left: 20px;
+    line-height: 1.8;
+}
+
+.resume-item li::marker {
+    color: #A77BD1;
+}
+
+.skill-group {
+    margin: 22px 0;
+}
+
+.skill-group h3 {
+    color: #8057B7;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.skill-group p {
+    line-height: 2;
+    margin: 0;
+}
+
+.skill-tag {
+    display: inline-block;
+    background: #EBDDFA;
+    color: #65419B;
+    border: 1px solid #D7BFF1;
+    border-radius: 30px;
+    padding: 6px 13px;
+    margin: 4px 3px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.skill-tag:hover {
+    background: #8057B7;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.resume-section a {
+    display: inline-block;
+    color: #8057B7;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.resume-section a:hover {
+    color: #58358B;
+    text-decoration: underline;
+}
+
+/* RESUME MOBILE LAYOUT */
+
+@media (max-width: 600px) {
+    #resume > h1 {
+        font-size: 36px;
+    }
+
+    .resume-section {
+        padding: 22px 18px;
+        border-radius: 18px;
+    }
+
+    .resume-section h2 {
+        font-size: 21px;
+    }
+
+    .resume-item h3 {
+        font-size: 16px;
+    }
+}
+
+                /* MOBILE LAYOUT */
+        @media (max-width: 700px) {
+            header {
+                height: 74px;
+                padding: 0 12px;
+                gap: 12px;
+            }
+
+            .character-icon {
+                width: 40px;
+                height: 40px;
+            }
+
+            .navigation {
+                flex: 1;
+                gap: 12px;
+                overflow-x: auto;
+                overflow-y: hidden;
+                scrollbar-width: none;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .navigation::-webkit-scrollbar {
+                display: none;
+            }
+
+            .navigation button {
+                font-size: 12px;
+                padding: 9px 2px;
+            }
+
+            main {
+                top: 74px;
+                bottom: 62px;
+                padding: 22px 16px 34px;
+            }
+
+            footer {
+                height: 62px;
+                gap: clamp(12px, 4vw, 22px);
+                padding: 0 10px;
+            }
+
+            footer a {
+                font-size: 12px;
+            }
+
+            h1 {
+                font-size: 34px;
+            }
+
+            .about {
+                padding: 22px;
+                margin: 24px auto;
+            }
+
+            .profile-photo {
+                width: 175px;
+                height: 175px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .character-icon {
+                width: 34px;
+                height: 34px;
+            }
+
+            .navigation {
+                gap: 9px;
+            }
+
+            .navigation button {
+                font-size: 11px;
+            }
+
+            footer {
+                gap: 10px;
+            }
+
+            footer a {
+                font-size: 11px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+        /* CREATIVE WRITING GALLERY */
+
+.writing-intro {
+    max-width: 700px;
+    margin: 0 auto 2rem;
+    text-align: center;
+    color: #6f6087;
+    line-height: 1.7;
+}
+
+.writing-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+    max-width: 950px;
+    margin: 2rem auto;
+}
+
+.writing-card {
+    padding: 1.5rem;
+    border: 1px solid #e5d8f4;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.75);
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.writing-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(111, 76, 160, 0.15);
+}
+
+.writing-card h2 {
+    margin: 0 0 0.5rem;
+}
+
+.writing-card h2 button {
+    border: none;
+    background: none;
+    color: #7952a3;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.writing-card h2 button:hover {
+    color: #a16fc5;
+    text-decoration: underline;
+}
+
+.writing-card p,
+.story-genre {
+    color: #897b9b;
+    font-size: 0.9rem;
+}
+.writing-subheading {
+    text-align: center;
+    color: #7952a3;
+    margin-top: 3rem;
+    font-size: 1.7rem;
+}
+
+.story-content {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem 3rem;
+}
+
+.story-text {
+    max-width: 680px;
+    margin: 0 auto;
+    color: #393242;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.05rem;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.poetry-section {
+    margin-top: 5rem;
+    padding-top: 3rem;
+    border-top: 1px solid #e5d8f4;
+    width: 100%;
+}
+
+.poetry-section .writing-subheading {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+/* INDIVIDUAL STORIES */
+
+.story-content {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem 3rem;
+}
+
+.story-content > h2 {
+    margin-top: 2rem;
+    color: #68448f;
+    text-align: center;
+    font-size: 2rem;
+}
+
+.story-genre {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.story-content > button {
+    border: 1px solid #d8c5ed;
+    border-radius: 20px;
+    padding: 0.6rem 1rem;
+    background: #f4edfb;
+    color: #68448f;
+    cursor: pointer;
+}
+
+.story-content > button:hover {
+    background: #e9dcf7;
+}
+
+.story-text {
+    max-width: 680px;
+    margin: 0 auto;
+    color: #393242;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.05rem;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    .story-content {
+        padding: 1rem 0.75rem 2rem;
+    }
+
+    .story-text {
+        font-size: 1rem;
+        line-height: 1.8;
+    }
+}
+.art-intro {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 2.5rem;
+    color: #6f6087;
+    line-height: 1.7;
+}
+
+.art-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.art-gallery img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.art-gallery img:hover {
+    transform: scale(1.035);
+    box-shadow: 0 8px 24px rgba(111, 76, 160, 0.2);
+}
+
+@media (max-width: 800px) {
+    .art-gallery {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .art-gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+    }
+}
+/* ART LIGHTBOX */
+
+.art-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(35, 20, 50, 0.88);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.art-lightbox[hidden] {
+    display: none;
+}
+
+.art-lightbox-content {
+    position: relative;
+    background: #f8f2ff;
+    border: 1px solid #e5d8f4;
+    border-radius: 22px;
+    padding: 1.5rem;
+    width: min(900px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    text-align: center;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+}
+
+.art-lightbox-content img {
+    display: block;
+    max-width: 100%;
+    max-height: 65vh;
+    object-fit: contain;
+    margin: 0 auto;
+    border-radius: 12px;
+}
+
+.art-lightbox-info {
+    max-width: 650px;
+    margin: 1.25rem auto 0;
+}
+
+.art-lightbox-info h2 {
+    color: #68448f;
+    margin-bottom: 0.5rem;
+}
+
+.art-lightbox-info p {
+    color: #6f6087;
+    line-height: 1.7;
+}
+
+.art-close {
+    position: absolute;
+    top: 10px;
+    right: 16px;
+    border: none;
+    background: #e9dcf7;
+    color: #68448f;
+    font-size: 2rem;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.art-close:hover {
+    background: #d9c4ef;
+}
+
+@media (max-width: 600px) {
+    .art-lightbox {
+        padding: 0.75rem;
+    }
+
+    .art-lightbox-content {
+        padding: 1rem;
+    }
+
+    .art-lightbox-content img {
+        max-height: 55vh;
+    }
+}
+/* Animation Gallery */
+.animation-intro {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 2.5rem;
+    color: #6f5b83;
+}
+
+.animation-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem;
+    width: 100%;
+}
+
+.animation-card {
+    background: #f8f2ff;
+    border: 1px solid #e5d8f4;
+    border-radius: 16px;
+    padding: 1rem;
+    text-align: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.animation-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(100, 65, 140, 0.15);
+}
+
+.animation-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #eee5f7;
+}
+
+.animation-card h3 {
+    color: #68458d;
+    margin: 1rem 0 0.4rem;
+}
+
+.animation-card p {
+    color: #756681;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* Responsive layout */
+@media (max-width: 1000px) {
+    .animation-gallery {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .animation-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .animation-gallery {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Animation Lightbox */
+.animation-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(35, 20, 55, 0.88);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.animation-lightbox[hidden] {
+    display: none;
+}
+
+.animation-lightbox-content {
+    position: relative;
+    background: #f8f2ff;
+    border: 2px solid #d9c2f2;
+    border-radius: 20px;
+    padding: 2rem;
+    max-width: 900px;
+    max-height: 90vh;
+    overflow-y: auto;
+    text-align: center;
+}
+
+.animation-lightbox-content img {
+    max-width: 100%;
+    max-height: 65vh;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+.animation-lightbox-info h2 {
+    color: #68458d;
+    margin-bottom: 0.5rem;
+}
+
+.animation-lightbox-info p {
+    color: #756681;
+}
+
+.animation-close {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.75rem;
+    border: none;
+    background: transparent;
+    color: #68458d;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+.character-sheet-trigger {
+    display: flex;
+    justify-content: center;
+    margin: 2.5rem auto;
+}
+
+.character-sheet-trigger button {
+    background: linear-gradient(135deg, #b99ae8, #9270c9);
+    color: white;
+    border: 2px solid #d9c2f2;
+    border-radius: 30px;
+    padding: 14px 28px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(120, 80, 170, 0.2);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.character-sheet-trigger button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(120, 80, 170, 0.3);
+}
+
+/* CHARACTER SHEET POPUP */
+
+.character-sheet-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(35, 20, 55, 0.82);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.character-sheet-overlay[hidden] {
+    display: none;
+}
+
+.character-sheet {
+    position: relative;
+    width: 100%;
+    max-width: 850px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: linear-gradient(145deg, #fbf7ff, #eee2fa);
+    border: 3px solid #c5a4e8;
+    border-radius: 22px;
+    padding: 30px;
+    color: #49345f;
+    box-shadow: 0 15px 60px rgba(0, 0, 0, 0.35);
+}
+
+.character-sheet-close {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    background: #e5d4f7;
+    color: #68458d;
+    border: none;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.character-sheet-header {
+    text-align: center;
+    padding: 15px 0 25px;
+    border-bottom: 2px solid #d8c2ef;
+}
+
+.character-sheet-header p:first-child {
+    color: #9a73c5;
+    letter-spacing: 4px;
+    font-size: 0.8rem;
+}
+
+.character-sheet-header h2 {
+    color: #8055ad;
+    font-size: 2.2rem;
+    margin: 10px 0;
+}
+
+.character-sheet-header p:last-child {
+    font-style: italic;
+    color: #987db1;
+}
+
+.character-sheet-body h3 {
+    color: #8055ad;
+    margin: 28px 0 14px;
+    border-bottom: 1px solid #d8c2ef;
+    padding-bottom: 8px;
+}
+
+.character-identity {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.character-identity img {
+    width: 150px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 3px solid #c5a4e8;
+}
+
+.character-identity p {
+    margin: 8px 0;
+}
+
+.ability-scores {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+}
+
+.ability-scores div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    background: #e8daf7;
+    border: 1px solid #c5a4e8;
+    border-radius: 12px;
+    padding: 14px 5px;
+}
+
+.ability-scores strong {
+    color: #9870c2;
+    font-size: 0.85rem;
+}
+
+.ability-scores span {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #68458d;
+}
+
+.character-skills,
+.character-inventory {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.character-skills span,
+.character-inventory div {
+    background: #e8daf7;
+    border: 1px solid #d0b8eb;
+    border-radius: 10px;
+    padding: 10px 14px;
+    color: #68458d;
+}
+
+.character-traits {
+    background: rgba(255, 255, 255, 0.55);
+    border-left: 4px solid #b18bdc;
+    border-radius: 8px;
+    padding: 12px 18px;
+}
+
+.character-traits p {
+    margin: 10px 0;
+    line-height: 1.6;
+}
+
+.character-sheet-footer {
+    text-align: center;
+    color: #9870c2;
+    font-style: italic;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #d8c2ef;
+}
+
+@media (max-width: 600px) {
+    .character-sheet {
+        padding: 20px;
+    }
+
+    .character-sheet-header h2 {
+        font-size: 1.7rem;
+    }
+
+    .character-identity {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .ability-scores {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+.streak-achievement {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    background: linear-gradient(135deg, #edf8e8, #e2f0d9);
+    border: 2px solid #a5cf91;
+    border-radius: 16px;
+    color: #365c35;
+}
+
+.streak-owl {
+    font-size: 3.5rem;
+}
+
+.streak-info {
+    flex: 1;
+}
+
+.streak-label {
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #56894b;
+}
+
+.streak-number {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 5px 0;
+}
+
+.streak-number #duo-streak {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #438b38;
+}
+
+.streak-days {
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.streak-info p {
+    margin: 4px 0;
+}
+
+.streak-subtitle {
+    font-size: 0.8rem;
+    font-style: italic;
+    color: #63865b;
+}
+
+@media (max-width: 450px) {
+    .streak-achievement {
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .streak-owl {
+        font-size: 2.5rem;
+    }
+
+    .streak-number #duo-streak {
+        font-size: 2rem;
+    }
+}
     </style>
+<base target="_blank">
 </head>
+
 <body>
 
-    <main class="welcome">
-        <h1>Hello, World!</h1>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header>
+        <div class="character-icon">
+  <img src="images/character.png" alt="My illustrated avatar">
+</div>
+       <nav class="navigation" aria-label="Main navigation">
+             <button type="button" onclick="showPage('bio', this)" class="active" aria-current="page">Bio</button>
+            <button type="button" onclick="showPage('art', this)">Art</button>
+            <button type="button" onclick="showPage('animation', this)">Animation</button>
+    
+            <button type="button" onclick="showPage('projects', this)">Projects</button>
+            <button type="button" onclick="showPage('resume', this)">Resume</button>
+            <button type="button" onclick="showPage('transcript', this)">Transcript</button>
+            <button type="button" onclick="showPage('writing', this)">Writing</button>
+        </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+
+<section id="transcript" class="page">
+    <h1>Academic Transcript</h1>
+    <p class="transcript-subtitle">
+        Murray State University · Computer Science
+    </p>
+
+    <div class="transcript-notice">
+        UNOFFICIAL TRANSCRIPT
+        <p>
+            This page is an unofficial presentation of my academic
+            record. Grades and credits are reproduced from my
+            unofficial university transcript.
+        </p>
+    </div>
+
+    <div class="transcript-stats">
+        <div><strong>3.50</strong><span>Cumulative GPA</span></div>
+        <div><strong>63</strong><span>Murray State Credits</span></div>
+        <div><strong>22</strong><span>Transfer Credits</span></div>
+        <div><strong>85</strong><span>Total Earned Credits</span></div>
+    </div>
+
+    <p class="transcript-note">
+        Expand a semester to view courses. Select an individual
+        course to read its description.
+    </p>
+
+    <!-- FALL 2023 -->
+    <details class="semester">
+        <summary>Fall 2023 <span>2 courses · GPA 4.00</span></summary>
+        <div class="course-list">
+
+            <details class="course">
+                <summary>HON 103 — Topics in Humanities/Fine Arts
+                    <span>A · 3 credits</span></summary>
+                <p>Exploration of selected topics in the humanities
+                and fine arts, examining creative expression,
+                cultural ideas, and artistic traditions.</p>
+            </details>
+
+            <details class="course">
+                <summary>HON 109 — Interdisciplinary HFA
+                    <span>A · 3 credits</span></summary>
+                <p>Interdisciplinary study connecting multiple
+                areas of the humanities and fine arts.</p>
+            </details>
+
+        </div>
+    </details>
+
+    <!-- FALL 2024 -->
+    <details class="semester">
+        <summary>Fall 2024 <span>5 courses · GPA 3.21</span></summary>
+        <div class="course-list">
+
+            <details class="course">
+                <summary>CNM 135 — Introduction to CNM
+                    <span>A · 3 credits</span></summary>
+                <p>Introduction to cybersecurity principles,
+                computer networks, network management, and
+                protecting information systems.</p>
+            </details>
+
+            <details class="course">
+                <summary>CSC 100T — Transitions
+                    <span>P · 1 credit</span></summary>
+                <p>An introductory transition course supporting
+                students as they adjust to university study,
+                academic expectations, and campus resources.</p>
+            </details>
+
+            <details class="course">
+                <summary>CSC 145 — Introduction to Programming
+                    <span>C · 3 credits</span></summary>
+                <p>Introduction to programming concepts, including
+                problem-solving, algorithms, variables, control
+                structures, and writing computer programs.</p>
+            </details>
+
+            <details class="course">
+                <summary>MAT 150 — Algebra and Trigonometry
+                    <span>B · 5 credits</span></summary>
+                <p>Study of algebraic functions, equations,
+                trigonometric functions, and their applications.</p>
+            </details>
+
+            <details class="course">
+                <summary>THD 151 — Mind, Body &amp; Voice in Communic
+                    <span>A · 3 credits</span></summary>
+                <p>Exploration of communication through the
+                integration of physical expression, vocal
+                techniques, and effective use of the body and voice.</p>
+            </details>
+
+        </div>
+    </details>
+
+    <!-- SPRING 2025 -->
+    <details class="semester">
+        <summary>Spring 2025 <span>4 courses · President's List · GPA 4.00</span></summary>
+        <div class="course-list">
+
+            <details class="course">
+                <summary>CSC 275 — Introduction to Game Programming
+                    <span>A · 3 credits</span></summary>
+                <p>Introduction to computer game design and
+                development, emphasizing 2D games, game genres,
+                storytelling, characters, game physics, sound,
+                usability, and player experience.</p>
+            </details>
+
+            <details class="course">
+                <summary>CSC 325 — Advanced Object-Oriented Programming
+                    <span>A · 3 credits</span></summary>
+                <p>Advanced programming concepts and object-oriented
+                software development, building on foundational
+                programming and design principles.</p>
+            </details>
+
+            <details class="course">
+                <summary>CSC 345 — Data Structures
+                    <span>A · 3 credits</span></summary>
+                <p>Study of data organization and manipulation,
+                including common data structures, algorithms,
+                recursion, and approaches to solving computational
+                problems.</p>
+            </details>
+
+            <details class="course">
+                <summary>MAT 250 — Calculus and Analytic Geometry I
+                    <span>A · 5 credits</span></summary>
+                <p>Introduction to differential and integral
+                calculus, limits, derivatives, applications,
+                and analytic geometry.</p>
+            </details>
+
+        </div>
+    </details>
+
+    <!-- FALL 2025 -->
+    <details class="semester">
+        <summary>Fall 2025 <span>5 courses · GPA 3.13</span></summary>
+        <div class="course-list">
+
+            <details class="course">
+                <summary>CSC 300 — Discrete Structures
+                    <span>B · 3 credits</span></summary>
+                <p>Mathematical foundations of computer science,
+                including logic, sets, relations, functions,
+                combinatorics, graphs, and discrete reasoning.</p>
+            </details>
+
+            <details class="course">
+                <summary>CSC 455 — Computer Security
+                    <span>A · 3 credits</span></summary>
+                <p>Study of computer and information security,
+                including security principles, threats,
+                vulnerabilities, and methods for protecting
+                computing systems and data.</p>
+            </details>
+
+            <details class="course">
+                <summary>MAT 308 — Calculus and Analytic Geometry II
+                    <span>C · 5 credits</span></summary>
+                <p>Continuation of calculus, exploring
+                integration techniques, applications of
+                integration, and additional topics in
+                analytic geometry.</p>
+            </details>
+
+            <details class="course">
+                <summary>PHY 130 — General Physics I
+                    <span>A · 3 credits</span></summary>
+                <p>Introduction to classical physics, including
+                mechanics, motion, forces, energy, momentum,
+                and related physical principles.</p>
+            </details>
+
+            <details class="course">
+                <summary>PHY 131 — General Physics I Laboratory
+                    <span>A · 1 credit</span></summary>
+                <p>Laboratory experiments applying physics
+                concepts through measurement, observation,
+                experimentation, and data analysis.</p>
+            </details>
+
+        </div>
+    </details>
+
+    <!-- SPRING 2026 -->
+    <details class="semester">
+        <summary>Spring 2026 <span>5 courses · GPA 3.46</span></summary>
+        <div class="course-list">
+
+            <details class="course">
+                <summary>ART 350 — Intro Graph Design I: Digital
+                    <span>A · 3 credits</span></summary>
+                <p>Introduction to the computer as a tool for
+                fine art and illustration, developing digital
+                techniques and approaches to creating art.</p>
+            </details>
+
+            <details class="course">
+                <summary>CIS 243 — Data Analysis: Preparation and Visualization
+                    <span>B · 3 credits</span></summary>
+                <p>Introduction to preparing, organizing, analyzing,
+                and visualizing data to communicate information
+                and support informed decisions.</p>
+            </details>
+
+            <details class="course">
+                <summary>CSC 233 — Programming in Python
+                    <span>A · 3 credits</span></summary>
+                <p>Programming with Python, developing skills in
+                computational problem-solving, program structure,
+                data handling, and software development.</p>
+            </details>
+
+            <details class="course">
+                <summary>ENG 105 — Reading, Writing and Inquiry
+                    <span>B · 4 credits</span></summary>
+                <p>Development of critical reading, academic
+                writing, research, argumentation, and inquiry
+                skills.</p>
+            </details>
+
+            <details class="course">
+                <summary>MAT 335 — Matrix Theory and Linear Algebra
+                    <span>W · Withdrawn</span></summary>
+                <p>Study of matrices, systems of linear equations,
+                vector spaces, and linear transformations.
+                A withdrawal is recorded on the transcript;
+                no earned credit hours are associated with it.</p>
+            </details>
+
+        </div>
+    </details>
+
+    <!-- AP TRANSFER -->
+    <details class="semester">
+        <summary>AP Transfer Credit — Summer 2023
+            <span>8 courses · 22 credits</span></summary>
+        <div class="course-list">
+
+            <details class="course">
+                <summary>BIO 100 — Introduction to Biology Lab
+                    <span>CR · 1 credit</span></summary>
+                <p>Laboratory study supporting introductory
+                biological concepts through scientific
+                observation and experimentation.</p>
+            </details>
+
+            <details class="course">
+                <summary>BIO 101 — Biological Concepts
+                    <span>CR · 3 credits</span></summary>
+                <p>Introduction to foundational biological
+                principles, including cells, genetics,
+                evolution, and living systems.</p>
+            </details>
+
+            <details class="course">
+                <summary>BIO 103 — Saving Planet Earth
+                    <span>CR · 3 credits</span></summary>
+                <p>Exploration of environmental issues,
+                ecological systems, conservation, and
+                human impacts on the planet.</p>
+            </details>
+
+            <details class="course">
+                <summary>BIO 115 — The Cellular Basis of Life
+                    <span>CR · 3 credits</span></summary>
+                <p>Study of cells, their structures and
+                functions, and the biological processes
+                that support life.</p>
+            </details>
+
+            <details class="course">
+                <summary>CIV 202 — World Civilizations II
+                    <span>CR · 3 credits</span></summary>
+                <p>Study of world civilizations and major
+                historical developments in the modern
+                era.</p>
+            </details>
+
+            <details class="course">
+                <summary>CSC 101 — Introduction to Problem Solving Using Computers
+                    <span>CR · 3 credits</span></summary>
+                <p>Introduction to computational problem-solving
+                and the use of computers to approach and
+                develop solutions to problems.</p>
+            </details>
+
+            <details class="course">
+                <summary>EES 110 — World Geography
+                    <span>CR · 3 credits</span></summary>
+                <p>Introduction to world geography, including
+                physical environments, human populations,
+                cultures, and the relationships between
+                people and places.</p>
+            </details>
+
+            <details class="course">
+                <summary>ENG 201 — Appreciation of Literature
+                    <span>CR · 3 credits</span></summary>
+                <p>Study and appreciation of literary works,
+                genres, themes, and techniques of literary
+                expression.</p>
+            </details>
+
+        </div>
+    </details>
+
+    <!-- IN PROGRESS -->
+    <details class="semester in-progress">
+        <summary>Spring 2027 <span>In Progress · 12 credits</span></summary>
+        <div class="course-list">
+            <details class="course">
+                <summary>INT 310 — International Student Exchange: Linköping
+                    <span>In Progress · 12 credits</span></summary>
+                <p>International exchange study at Linköping
+                University. Coursework and final grades are
+                pending completion of the exchange term.</p>
+            </details>
+        </div>
+    </details>
+
+    <div class="transcript-total">
+        <h2>Academic Totals</h2>
+        <div><span>Murray State earned credits</span><strong>63</strong></div>
+        <div><span>Transfer credits</span><strong>22</strong></div>
+        <div><span>Overall earned credits</span><strong>85</strong></div>
+        <div><span>Cumulative GPA</span><strong>3.50</strong></div>
+        <p>General Education: Fully Certified</p>
+    </div>
+
+    <p class="catalog-credit">
+        Course descriptions are concise summaries for portfolio
+        presentation, not official transcript text. See
+        <a href="https://www.murraystate.edu/academics/RegistrarsOffice/"
+           target="_blank" rel="noopener noreferrer">
+           Murray State University's Registrar
+        </a>
+        for official academic records and catalog information.
+    </p>
+</section>
+
+        <section id="bio" class="page active">
+            <h1>Carmindy Phillips</h1>
+
+            <div class="profile-photo">
+    <img src="images/profile.jpg" alt="Portrait of me">
+</div>
+
+            <div class="about">
+               <h2>A Little About Me</h2>
+
+<p>
+    I'm a computer science student, artist, and aspiring game developer fascinated by the ways technology and creativity can shape the way people experience the world.
+</p>
+
+<p>
+    I love bringing ideas to life through a blend of programming, visual design, storytelling, and experimentation. Whether I'm building an interactive experience, creating digital artwork, or exploring a new creative tool, I'm always looking for ways to make something imaginative, meaningful, and engaging.
+</p>
+
+<p>
+    I'm especially drawn to the intersection of games, art, and technology, where a little curiosity can turn an idea into an entire world someone can explore. I believe the best experiences don't just work—they make people feel something, spark curiosity, and inspire them to keep discovering.
+</p>
+            </div>
+            <div class="character-sheet-trigger">
+    <button onclick="openCharacterSheet()">
+        ✦ View Character Sheet ✦
+    </button>
+</div>
+        </section>
+
+       <section id="art" class="page">
+
+    <h1>My Art Gallery</h1>
+
+    <p class="art-intro">
+        A collection of my digital artwork, illustrations,
+        experiments, and creative explorations.
+    </p>
+
+    <div class="art-gallery">
+
+     <img
+    src="images/art/art1.jpg"
+    data-title="Solar Eclipse"
+    onclick="openArt(this)"
+    tabindex="0"
+    role="button"
+>
+
+       <img
+    src="images/art/art2.jpg"
+    data-title="3D Sunchair"
+    onclick="openArt(this)"
+    tabindex="0"
+    role="button"
+>
+
+       <img
+    src="images/art/art3.jpg"
+    data-title="Kai'm Graveson"
+    onclick="openArt(this)"
+    tabindex="0"
+    role="button"
+>
+
+        <img
+    src="images/art/art4.jpg"
+    data-title="3D Duck"
+    onclick="openArt(this)"
+    tabindex="0"
+    role="button"
+>
+
+       <img
+    src="images/art/art5.jpg"
+    data-title="Wasteland"
+    onclick="openArt(this)"
+    tabindex="0"
+    role="button"
+>
+
+       <img
+    src="images/art/art6.jpg"
+    data-title="3D Ship Model"
+    onclick="openArt(this)"
+    tabindex="0"
+    role="button"
+>
+       <img
+    src="images/art/art7.jpg"
+    data-title="3D Siren"
+    onclick="openArt(this)"
+    tabindex="0"
+    role="button"
+>
+
+        <img
+    src="images/art/art8.jpg"
+    data-title="3D Crate"
+    onclick="openArt(this)"
+    tabindex="0"
+    role="button"
+>
+       <img
+    src="images/art/art9.jpg"
+    data-title="Minecraft Medieval House"
+    onclick="openArt(this)"
+    tabindex="0"
+    role="button"
+>
+      <img
+    src="images/art/art10.jpg"
+    data-title="Västerbron"
+    onclick="openArt(this)"
+    tabindex="0"
+    role="button"
+>
+
+         <img
+    src="images/art/art11.jpg"
+    data-title="Angel of Chaos"
+    onclick="openArt(this)"
+    tabindex="0"
+    role="button"
+>
+
+         <img
+    src="images/art/art12.jpg"
+    data-title="L'manburg"
+    onclick="openArt(this)"
+    tabindex="0"
+    role="button"
+>
+ <img
+    src="images/art/art13.jpg"
+    data-title="Falling Down"
+    onclick="openArt(this)"
+    tabindex="0"
+    role="button"
+>
+
+         <img
+    src="images/art/art14.jpg"
+    data-title="Snape"
+    onclick="openArt(this)"
+    tabindex="0"
+    role="button"
+>
+ <img
+    src="images/art/art15.jpg"
+    data-title="Cat"
+    onclick="openArt(this)"
+    tabindex="0"
+    role="button"
+>
+    <img
+    src="images/art/art16.jpg"
+    data-title="Undertale Comic"
+    onclick="openArt(this)"
+    tabindex="0"
+    role="button"
+>
+         <img
+    src="images/art/art17.jpg"
+    data-title="Gas Station"
+    onclick="openArt(this)"
+    tabindex="0"
+    role="button"
+>
+ <img
+    src="images/art/art18.jpg"
+    data-title="In a Cave"
+    onclick="openArt(this)"
+    tabindex="0"
+    role="button"
+>
+
+  <img
+    src="images/art/art19.jpg"
+    data-title="Tag!"
+    onclick="openArt(this)"
+    tabindex="0"
+    role="button"
+>
+ <img
+    src="images/art/art20.jpg"
+    data-title="General Golde Lyran"
+    onclick="openArt(this)"
+    tabindex="0"
+    role="button"
+>
+    </div>
+
+</section>
+
+      <section id="animation" class="page">
+    <h1>Animation</h1>
+    <p class="animation-intro">
+        A collection of animated experiments, motion studies,
+        and creative explorations.
+    </p>
+
+    <div class="animation-gallery">
+<div class="animation-card">
+    <img src="images/animations/animation1.gif" data-title="Wait!" alt="Wait animation" onclick="openAnimation(this)" tabindex="0" role="button">
+</div>
+
+<div class="animation-card">
+    <img src="images/animations/animation2.gif" data-title="Flee" alt="Flee animation" onclick="openAnimation(this)" tabindex="0" role="button">
+</div>
+
+<div class="animation-card">
+    <img src="images/animations/animation3.gif" data-title="Idle" alt="Idle animation" onclick="openAnimation(this)" tabindex="0" role="button">
+</div>
+
+<div class="animation-card">
+    <img src="images/animations/animation4.gif" data-title="Blink" alt="Blink animation" onclick="openAnimation(this)" tabindex="0" role="button">
+</div>
+
+<div class="animation-card">
+    <img src="images/animations/animation5.gif" data-title="Seagull" alt="Seagull animation" onclick="openAnimation(this)" tabindex="0" role="button">
+</div>
+
+<div class="animation-card">
+    <img src="images/animations/animation6.gif" data-title="Sleep" alt="Sleep animation" onclick="openAnimation(this)" tabindex="0" role="button">
+</div>
+
+<div class="animation-card">
+    <img src="images/animations/animation7.gif" data-title="Wiggle" alt="Wiggle animation" onclick="openAnimation(this)" tabindex="0" role="button">
+</div>
+
+<div class="animation-card">
+    <img src="images/animations/animation8.gif" data-title="Poof" alt="Poof animation" onclick="openAnimation(this)" tabindex="0" role="button">
+</div>
+
+<div class="animation-card">
+    <img src="images/animations/animation9.gif" data-title="Spawn" alt="Spawn animation" onclick="openAnimation(this)" tabindex="0" role="button">
+</div>
+
+<div class="animation-card">
+    <img src="images/animations/animation10.gif" data-title="Strike" alt="Strike animation" onclick="openAnimation(this)" tabindex="0" role="button">
+</div>
+
+<div class="animation-card">
+    <img src="images/animations/animation11.gif" data-title="Motion Tracking" alt="Motion tracking animation" onclick="openAnimation(this)" tabindex="0" role="button">
+</div>
+
+<div class="animation-card">
+    <img src="images/animations/animation12.gif" data-title="Throw" alt="Throw animation" onclick="openAnimation(this)" tabindex="0" role="button">
+</div>
+
+<div class="animation-card">
+    <img src="images/animations/animation13.gif" data-title="Walk" alt="Walk animation" onclick="openAnimation(this)" tabindex="0" role="button">
+</div>
+</section>
+        <section id="projects" class="page">
+    <h1>Projects</h1>
+
+    <p class="projects-intro">
+        A collection of projects where I explore programming,
+        game development, creative technology, and interactive design.
+        Each project is an opportunity to experiment, learn, and bring
+        an idea to life.
+    </p>
+
+    <div class="project-gallery">
+
+        <article class="project-card">
+            <span class="project-category">VR · Hardware · Research</span>
+            <h2>VR Headset Study</h2>
+            <p>
+                Co-led a capstone project designing, building, and presenting
+                a working VR headset prototype. Explored the use of gyroscopes,
+                accelerometers, and virtual environments for physical therapy
+                and related medical applications.
+            </p>
+        </article>
+
+        <article class="project-card">
+            <span class="project-category">Software Engineering · Web Development</span>
+            <h2>XML Parser & Excel Converter</h2>
+            <p>
+                Led the development of a web application for LaFayette
+                Engineering that parses XML files from the HyCAD database
+                and converts them into editable Excel spreadsheets.
+            </p>
+            <a href="https://lafayette-xml-parser.github.io/XML-Parser/"
+               target="_blank" rel="noopener noreferrer">
+                Explore Project →
+            </a>
+        </article>
+
+        <article class="project-card">
+            <span class="project-category">Game Development · TSA</span>
+            <h2>The Magic of Science</h2>
+            <p>
+                A video game project created for a Technology Student
+                Association competition, exploring science through
+                interactive game design.
+            </p>
+            <a href="https://carsenwastell.itch.io/the-magic-of-science"
+               target="_blank" rel="noopener noreferrer">
+                Play Project →
+            </a>
+        </article>
+
+        <article class="project-card">
+            <span class="project-category">Game Development · Godot</span>
+            <h2>Donald's Dungeon Dive</h2>
+            <p>
+                An arcade-style game project developed using Godot,
+                combining programming, game mechanics, and creative design.
+            </p>
+            <a href="https://gigglebert-creepstein.itch.io/donalds-dungeon-dive"
+               target="_blank" rel="noopener noreferrer">
+                Play Project →
+            </a>
+        </article>
+
+       <article class="project-card">
+    <span class="project-category">Minecraft Modding · Java · Fabric API</span>
+    <h2>Knowledge Is Power — Project KIP</h2>
+    <p>
+        Created a Minecraft mod that transforms enchanted books into
+        unique, equippable abilities. Featuring 30 powers with custom
+        mechanics and cooldowns, the mod expands gameplay through
+        custom programming and interactive systems.
+    </p>
+    <a href="https://www.curseforge.com/minecraft/mc-mods/knowledge-is-power-project-kip"
+       target="_blank" rel="noopener noreferrer">
+        Explore on CurseForge →
+    </a>
+    <a href="https://github.com/Carmindy-P/knowledge-is-power-mod"
+       target="_blank" rel="noopener noreferrer">
+        View Source Code →
+    </a>
+</article>
+<article class="project-card">
+    <span class="project-category">Robotics · Hardware · VEX C</span>
+    <h2>Robotic Wings</h2>
+    <p>
+        Designed and built a pair of robotic wings using VEX robotics
+        components, combining mechanical construction with custom
+        VEX C programming to control their movement. This project
+        explored the intersection of engineering, robotics, and
+        creative physical design.
+    </p>
+</article>
+<article class="project-card">
+    <span class="project-category">Engineering · Fabrication · Teamwork</span>
+    <h2>PVC Kayak Build</h2>
+    <p>
+        Collaborated with a team to design and construct a functional
+        kayak using PVC materials. Worked through the challenges of
+        hands-on building, structural design, and creating a vessel
+        capable of navigating the water. The completed kayak was
+        put to the test in a team race.
+    </p>
+</article>
+<article class="project-card">
+    <span class="project-category">AI-Assisted Development · 3D · JavaScript</span>
+    <h2>Minecraft VTuber Model & Studio</h2>
+    <p>
+        Forked and extended an open-source Minecraft VTuber project
+        originally created by Niam. Used AI-assisted programming to
+        help develop and customize a full-body voxel avatar, exploring
+        character modeling, animation, webcam tracking, and interactive
+        virtual experiences. This project combines creative character
+        design with experimental software development.
+    </p>
+    <a href="https://github.com/Carmindy-P/minecraft-vtuber"
+       target="_blank" rel="noopener noreferrer">
+        View My GitHub Repository →
+    </a>
+    <a href="https://niamn.itch.io/mcvtuber"
+       target="_blank" rel="noopener noreferrer">
+        View Original Project →
+    </a>
+</article>
+        <article class="project-card">
+            <span class="project-category">Cybersecurity · Web Development</span>
+            <h2>Password Security</h2>
+            <p>
+                A password checking and storage project exploring
+                password security and secure application development.
+            </p>
+            <a href="https://github.com/squirrelyCoding/CSC455Project"
+               target="_blank" rel="noopener noreferrer">
+                View on GitHub →
+            </a>
+        </article>
+
+        <article class="project-card">
+            <span class="project-category">Software Development · Java</span>
+            <h2>Library Management System</h2>
+            <p>
+                A software project designed to store, organize,
+                and sort book titles through a library management system.
+            </p>
+            <a href="https://github.com/Carmindy-P/librarymanagementsystem"
+               target="_blank" rel="noopener noreferrer">
+                View on GitHub →
+            </a>
+        </article>
+
+    </div>
+</section>
+
+<section id="writing" class="page">
+    <h1>Creative Writing</h1>
+
+    <p class="writing-intro">
+        Stories, imagined worlds, and explorations of the human experience.
+        A collection of my creative writing.
+    </p>
+
+    <!-- SHORT STORIES -->
+    <div class="writing-gallery">
+
+        <article class="writing-card">
+            <h2><button type="button" onclick="showStory('junkyard')">The Junkyard</button></h2>
+            <p>Literary Fiction</p>
+        </article>
+
+        <article class="writing-card">
+            <h2><button type="button" onclick="showStory('grandfather')">Grandfather</button></h2>
+            <p>Literary Fiction / Allegory</p>
+        </article>
+
+        <article class="writing-card">
+            <h2><button type="button" onclick="showStory('checkmate')">Checkmate</button></h2>
+            <p>Political Thriller</p>
+        </article>
+
+        <article class="writing-card">
+            <h2><button type="button" onclick="showStory('feed-the-birds')">Feed the Birds</button></h2>
+            <p>Supernatural Horror</p>
+        </article>
+
+        <article class="writing-card">
+            <h2><button type="button" onclick="showStory('the-burned')">The Burned</button></h2>
+            <p>Historical Fiction</p>
+        </article>
+
+    </div> <!-- END SHORT STORIES GALLERY -->
+
+
+    <!-- POETRY SECTION -->
+    <div class="poetry-section">
+
+        <h2 class="writing-subheading">Poetry & Other Experiments</h2>
+
+        <p class="writing-intro">
+            Fragments of thought, rhythm, imagination, and emotion.
+            A collection of poetry exploring language, nature, mythology,
+            identity, and the human experience.
+        </p>
+
+        <div class="writing-gallery">
+
+            <article class="writing-card">
+                <h2><button type="button" onclick="showStory('poem-i-wish')">I Wish</button></h2>
+                <p>Lyrical Poetry</p>
+            </article>
+
+            <article class="writing-card">
+                <h2><button type="button" onclick="showStory('poem-apoptosis')">Apoptosis</button></h2>
+                <p>Experimental Poetry</p>
+            </article>
+
+            <article class="writing-card">
+                <h2><button type="button" onclick="showStory('poem-hades')">Hades Wasn't Such a Monster After All</button></h2>
+                <p>Mythological Poetry</p>
+            </article>
+
+            <article class="writing-card">
+                <h2><button type="button" onclick="showStory('poem-chaos')">Chaos Gets Hurt</button></h2>
+                <p>Experimental / Sound Poetry</p>
+            </article>
+
+            <article class="writing-card">
+                <h2><button type="button" onclick="showStory('poem-conformity')">Conformity</button></h2>
+                <p>Social Commentary</p>
+            </article>
+
+        </div> <!-- END POETRY GALLERY -->
+
+    </div> <!-- END POETRY SECTION -->
+
+</section>
+    </div>
+
+    <!-- THE JUNKYARD -->
+    <article id="junkyard" class="story-content" hidden>
+        <button type="button" onclick="hideStories()">← Back to Writing</button>
+        <h2>The Junkyard</h2>
+        <p class="story-genre">Literary Fiction</p>
+
+        <div class="story-text">
+            The Junkyard
+
+I stroll along the carpeted aisle, its rough face covered in the grime of a thousand places.  As I go along from row to row, I tap each seat, creating a metronome.  
+Tap.
+Tap. 
+Tap.
+Tap.
+The rusty metal beneath the carpet creaks and shifts. There was nothing left but two quarters and a dime. All the seats were barren, long abandoned by society. 
+I imagine a time when the car was full of people, waiting for their next stop. Some of them held on to the metal bars that overhung the small space. Others sat on the old hardback seats. Each person had a story. Each story left its mark. From the stained carpet to the gum under the seats, this was a house of history. 
+The metal walls were rusted, crumbling into dust. But the remains of little scribbles, made by young rebellious artists, remained bright and bold amongst the dirt. The security lights flickered outside the windows, warning everyone that this belongs in the dark, in the junkyard, at night. A small, faded poster on the wall tries to peel off in the wind. It advertised pest control, which this place so desperately needed. Pellets and droppings of small creatures are left in the corners of each row of seats. 
+I walk off the carpet to the end of the room, where a metal door lays off its hinges. When I cross the precipice of the doorway, the whole subway car shifts ever so slightly. This is where the two cars once met—in the engine room ahead. It was where good people lived, worked, suffered, and laughed. I wondered how it would feel to be a subway conductor and to step foot into that room. To guide so many people daily to their destinations. Alas, the locked door remained steadfast, hiding its secrets from the world, not budging even to the strongest of pushes. 
+So, I jumped. I roll off the subway car and into the rusted junk below. I turn to look at the subway can once more.  
+This car, which carried so many memories, was now left isolated and abandoned in an old junkyard. The people who it diligently served discarded it without a second thought as soon as it could no longer work. I wish I could fix the car and put it back on the line. Give it a new life and a new purpose. But that will never happen.
+I back up slowly, trying to find the perfect camera angle. In this purgatory that the car lives in and suffers in—devoured by rust and time—the car slowly dies; it is forgotten. To give it solace, I took a picture. A subway car abandoned by the world will not make its return yet. When I share it with the world, it will be forever in the memories of those who behold the photo. 
+I then turn to face all the other treasures placed in this purgatory, waiting to be torn apart and melted down. 
+A vast sea of memories lay before me. Cars lay wrecked, ships broken and depressed, crushed bikes, and torn wheels scattered throughout the land. Each one had a story that needed to be told. Their woes and heys; their ayes and nays; some virtuous; some greedy; some alive; most dead. This junk tells stories that no one else dares to listen to and no one else remembers. 
+The wrecked car in front of me might have served well in its life. It brought the kids to school and Dad to work. Its scars from battle and its death are honorable, protecting its family from a bad driver. 
+This mighty steed had been through battle. Maybe protecting an innocent bystander from a quick death. A hero.
+Or, the car served as the bringer of doom. It could have lived its life as a getaway car, always one thrill away from death. It could have housed the bad driver or shielded a criminal. 
+I will never know. What I see here is the remains of what was. Nothing more, nothing less. In my mouth and my mind, I hold the only testament to these poor souls. The only witness to what might be. 
+I take two quarters out of my pocket—the ones I found in the subway car—and hold them up to the moonlight. Then, I squatted down to look the car in the face. Over its dilapidated and distorted eyes, I placed the coins heads up—one on each blinker. I stand back up, dusting the dirt off my clothes. Holding the camera up, I snap a picture, cementing its life in the photo forever.  
+Slowly, I move on to the next victim of human wastefulness, a small pink bike. 
+The bike was curved just slightly on the side, its tires flat and dirty. The little bike still had its training wheels, its life cut off too quickly. The little pink bell was laid to the side, its voice separated from its body. Underneath it lay the remains of other bikes, older bikes. Tires, handles, and brakes are scattered like ashes around the bike. The young bike still had its polish—it still looked fresh and new. 
+The poor bike. I knew it wouldn't be spared; no more can be given from the cruel hands of fate. Love wins the game of life, but fate reigns over all. It's time was nigh; it lay in stone long before it knew it could live. It was far too young for this frightening place, yet too late to be saved. I took a picture of the bike and left the solemn grave. 
+Climbing over the tall fence that trapped these souls within, I return to the land of the living.
+I will be the one to remember and share their stories. In my camera lies what is left—a memorial to their brave lives. 
+     This will be written on their headstones:  
+Here lies what is now junk, but carried the weight of our world. 
+  May you be free from this evil world to serve a new purpose.
+ One day, you will leave this place and ascend to a better one. 
+They may be gone—discarded by the ones they left behind. But their stories will never be forgotten.
+
+
+
+        </div>
+    </article>
+
+    <!-- GRANDFATHER -->
+    <article id="grandfather" class="story-content" hidden>
+        <button type="button" onclick="hideStories()">← Back to Writing</button>
+        <h2>Grandfather</h2>
+        <p class="story-genre">Literary Fiction / Allegory</p>
+
+        <div class="story-text">
+Grandfather
+
+My grandfather always told me that if I was ever frustrated with the world, I should scream it to the sun.  
+He said whenever the world tried to crush me, I should stick my tongue out and tease the dirt.  
+My grandfather would say, holding me in his warm arms after another hard day at school, that whenever I feel sad, I should cry my heart out to the wood and rot it with my tears. 
+That may have been what he told me, but the rain did not care. The world sent the rain to stop me and push me off my tracks. So, it kept going on and on, never ceasing in its harshness.  
+It crawled on me and burned my skin. 
+It took away my hope and stole my grandfather away. I don’t know what to do without my grandfather there to guide me.  
+The rain did not stop for forty summers and forty winters. 
+The rain wouldn’t cease, wouldn’t make a trade, wouldn’t leave, and wouldn’t let him stay. 
+The rain stole my grandfather away. 
+Now there’s no one left to tell me what to do, how to fight it, and how to make it disappear. The feeling of ending this battle weighed down on me. How could I ever get my grandfather back? 
+I decided I would fight the rain.  
+So, I took an umbrella and a lighter, caught it on fire, and waited for the rain to scream. But the rain extinguished the fire quickly. 
+I tried again and again and again. I would not stop until he could be free. I lit up and went through hundreds of umbrellas, slowly extinguishing the rain drop by drop.  
+But as I did, the rain got stronger and turned into sleet.
+The sleet once more took out the umbrellas. I knew I needed to get it hotter, so I doused the umbrellas in gasoline and lit them in a blazing bonfire.
+Then, the sleet pulled back its cold arms,and just for a second,I saw my grandfather pointing towards something beside me. I watched the curtains cover my grandfather again, then turned to where he pointed. 
+There, in the sleet, was another person. Someone who had always been with me, but was always just out of reach. 
+I called for them, and they came towards me with a bag in their hand. Each slow step brought them more into view. 
+They stopped in front of me and dumped the contents of the bag. Before my eyes were hundreds of matches, lighters, batteries, panels, umbrellas, gunpowder, firewood, and fireworks.  
+We were ready to fight. 
+The sleet began to transform into hail as it tried to thwart our plan. Its angry wind is trying to pull away our kindling. 
+We did not stop our attack. As we continued to pile up the mountains of kindle, the hail pelted us harder.  
+But a knot is not undone until the rope has been loosened. Likewise, we loosen the knot and light the match.  
+The fire burns.  
+Orange, yellow, red, green, blue, purple, and white—a rainbow of flames fighting the hail with light and warmth.  
+Suddenly, the hail stops. It retreated back to the sky, whistling a final cry.  
+The grass turns green, and the sun turns a shade of yellow. 
+Everything is clear and bright, and in front of me stands my grandfather. He walks towards me, flowers in his hand.  
+The flowers begin to merge with his very being, turning into petals with each step. 
+He hugs me one last time, flying away in blossoms.  
+He leaves me with a singular, everlasting flower.  
+The person who helped me taps on my shoulder. 
+I look towards them and realize they are no longer a shadow. Instead, they were a mirror of my very own design—a younger me that I had left behind. They sink back into the dirt and out of my life.   
+I hear a voice tell me they’re proud, and tears run out of my eyes. It was finished. I sit on the ground, relieved. 
+I stick out my tongue and tease the dirt. 
+I scream at the sun until I lose my voice. 
+I cry until the wood rots.
+And I burn the rain in my grandfather’s name.
+
+
+        </div>
+    </article>
+
+    <!-- CHECKMATE -->
+    <article id="checkmate" class="story-content" hidden>
+        <button type="button" onclick="hideStories()">← Back to Writing</button>
+        <h2>Checkmate</h2>
+        <p class="story-genre">Political Thriller</p>
+
+        <div class="story-text">
+
+Checkmate
+The crowd of flashing lights and scribbling pens fell into an eerie stillness.
+Expectations soared as correspondents eagerly awaited the politician’s address, hoping for clarity on the rumors tarnishing his reputation. Instead, the politician released a revelation—an elaborate record leaked from classified files, disclosing transactions with adversaries.
+In the public eye, the politician had always demonstrated integrity throughout his tenure. He was known for speaking the truth—but this truth was unsettling. 
+One reporter articulated this concern to him.
+The politician’s demeanor shifted to a solemn gaze. “I wish it were a simple mistake, the bridge collapse,” he said, his voice dropping. “But there’s a traitor among us.”
+A ripple of murmurs spread through the sea of reporters. 
+Just as the politician had hoped, his McCarthy-esque rhetoric diverted the news long enough for him to escape the podium. A smirk curled around his lips, his eyes cold and calculating as he surveyed the room. 
+They were too panicked to see the truth in front of them. He was satisfied knowing he had once again used his political charisma to manipulate and distract the world from his missteps.
+Unnoticed in the chaos, the politician skulked away from the panicked crowd, unburdened by remorse. 
+Amidst the anxious throng flooding through the conference hall doors, the politician stumbled upon his opponent.
+The boy’s eyes locked onto him, gaze filled with justice and a knowing intensity. 
+The determined expression rekindled memories of their first encounter.
+
+14 Years Ago…
+The politician smiled as lights flashed around him, capturing his image of charity. It was all a façade, yet he relished the act.
+He was a fresh-faced politician, the newly elected mayor of a bustling city. At twenty, just old enough to run, he had secured victory.
+Turning to leave, he felt a tug on his coat. He turned to find a blue-eyed boy standing before him.
+“Excuse me, sir?”
+The politician smiled curiously. “Yes?”
+The teenager nervously fiddled with his hands. “I—I want to be a politician just like you!”
+The politician looked down at the boy with a tinge of sadness, but quickly steeled his expression.
+If only the boy—all politicians eventually fall from grace.
+He warily chose his next words. “I don’t think you do. It’s a tough path to choose.”
+The politician scanned the boy in front of him—the raggedy kid. He looked like he was from the slums, probably an orphan. 
+The child looked up at him with puppy eyes. “Please?”
+He couldn't just say no to that. A sudden thought struck him. 
+“What’s your name, kid?”
+The boy stiffened. “Why?”
+The politician smiled, his resolve wavering as he gazed at the starving boy. 
+“To hire you as my assistant. If you want to learn,” he said, gesturing with a weary hand, “come with me.” 
+He hoped he wouldn’t regret this choice.
+The boy hesitated for a moment before eagerly shaking his hand. “Deal. I’m Cassander.”
+
+Present…
+Surveying the boy before him, the politician felt a surge of triumph. Cassander’s king was already in check, and the politician saw no harm in ‘graciously’ allowing him entry.
+As Cassander stepped into the room, a palpable tension hung in the air. The young man’s eyes bore into the politician, brimming with a sense of justice that sent a shiver down his spine. 
+But he stood his ground.
+“I trust the people will heed your words, Cassander,” the politician remarked, his smirk sardonic. 
+Cassander’s glare cut through the politician’s facade, his resolve clear as he prepared to unveil the truth.
+Unlike the politician, Cassander had never resorted to bribery or manipulation. Cassander lacked the politician’s charisma but embodied the virtues he only feigned.
+To the government, Cassander was seen as nothing more than a commoner; his humble attire was a stark reminder of his outsider status. 
+He lacked the pedigree and connections deemed essential for leadership, leaving him to bear the brunt of political insults—nobles insisting he didn’t deserve to win. He disagreed.
+Surveying Cassander, the politician felt a mix of triumph and regret, memories surfacing of when Cassander’s unwavering support had been his lifeline.
+
+12 Years Ago…
+He wasn’t fit to rule. The politician slumped over the table, his mind in disarray, wrestling with his life choices.
+“Hey, boss?” Cassander’s voice broke the silence. The politician grunted in acknowledgment.
+“You have a press conference in thirty minutes. Shouldn’t you be getting ready?”
+Picking up his glass and taking another sip, he felt his frustration boil. The 17 year old boy was quick to his side. He snatched the wineglass away.
+“Didn’t I tell you to stop drinking?” Cassander’s voice was stern but laced with worry.
+The politician snapped back, “Didn’t I tell you I don’t care? Just let me forget everything!”
+He lunged for the wineglass, but Cassander held it out of reach.
+The politician grumbled, burying his head in the table. 
+He was drowning in regret over the disastrous contract that had stained his hands. 
+He was a terrible person. If the press found out, he would be finished.
+A warm, heavy presence settled on his back—a hug. “Cassander?”
+Cassander’s voice cracked with his sobs. “Stop doing this to yourself! The bridge collapse wasn’t your fault. We both thought it was safe when you signed off on it.”
+That was a lie. Cassander thought it was safe, but he knew better. 
+His boss had pressured him into signing off, and he had complied without a second thought.
+It was all his fault.
+“Cassander, you don’t understand—I—”
+Cassander tightened his grip. “It’s not your fault.” 
+Tears soaked the politician’s suit as Cassander’s voice trembled. “Just —forget the bottle and stop drinking. Pull yourself together.”
+Cassander paused, offering a tentative smile. “If you tell the truth at this conference, everything will be alright.” 
+His eyes sparkled with naive trust. “No one will hate you for trusting the engineer’s report.”
+The politician nodded, determination replacing his earlier disarray as he tried to sober up. 
+If anything Cassander had said was true, the press conference was the only way out of this mess.
+The politician took a deep breath, straightened his posture, and forced a smile. 
+With a final, shaky resolve, he walked out of the room alongside his assistant, ready to face the press.
+
+Present…
+Cassander’s frustration overflowed, eroding the remnants of their respect.
+“You con! This isn’t your playground for lies!” 
+Cassander’s jaw clenched, each word dripping with conviction. He gestured towards the crowd of reporters, sharp and unrelenting. “These people put their faith in you! They believed your word was the truth!”
+The politician sneered, gleaming with disdain at Cassander’s naïve idealism. 
+Cassander’s fingers tightened around the silk of the politician’s expensive suit as he leaned in, his voice a harsh whisper.
+"I know what you’ve done,” he said, his voice steady with conviction. “I’ve seen the evidence.”
+For a moment, the politician allowed Cassander to revel in his perceived victory, a triumphant smile spreading across his lips, unaware of the trap he had walked into.
+When Cassander released him, the politician brushes off his suit with casual indifference, unswayed by the revelation. 
+He had orchestrated the leak himself, after all.
+Cassander’s brows furrowed with confusion and bitterness, struggling to grasp the politician’s gambit. “I won’t let you hurt this country anymore. Mark my words—you will face justice.”
+His voice rang with steely determination. “There will be no more mercy. Not anymore.”
+
+7 Years Ago…
+There was blood on his hands. 
+He struggled to breathe.
+The politician clawed at his red arms, the pain barely registering against the overwhelming wrong. Wrong. Wrong.
+He tried to wash away the blood, but as soon as he released them from the soft hold of the towel, they became crusted with flakes of mahogany red once more. 
+He repeated the cycle; each more desperate, but the blood refused to wash away. His hands were dirty. They were so dirty. 
+Once Cassander left to forge his path, the politician was free to indulge his shadowed employers, leaving a trail of irreparable wrongs. 
+The politician paced around the bathroom, his breaths shallow and labored. 
+It was getting harder to steady them.
+Everything was getting harder.
+He forced a deep inhale through his nose and exhaled slowly through his mouth. 
+Just keep breathing.
+Keep existing.
+The politician turned to his reflection and attempted to smile, but it came out demented.
+ Disgusting. 
+Without a second thought, he punched the mirror, shattering it. 
+He held his hand, watching the blood drip from the cracks—watching it drip ichor from his tainted heart.
+As he gazed at his reflection, the deep red cracks in the mirror seemed to spread, making it appear as though his body was bathed in blood.
+He could barely see himself through the crimson haze. In the depth of his horror, his legs gave out, and he crumpled to the floor. 
+His vision blurred with tears as he wondered, what was he? A monster. 
+He couldn’t answer the question his reflection asked. 
+The reflection smiled greedily, the cracks widening. 
+Everything was about to fall apart. 
+He was fine. 
+No one would catch him when he fell this time.
+Cassander would.
+Cassander isn’t here anymore! Cassander was too good to get dragged into your mess.
+No. 
+The politician closed his eyes and hugged his knees. His tears blinded him. He felt the reflection tugging at his mind, reaching into his guilty heart. 
+You’re useless.
+He heard footsteps approaching, the bathroom door creaking open. 
+His breathing grew more erratic. 
+He was terrified. 
+You should be.
+Earlier that day–he had almost died. 
+Someone had tried to assassinate him because he was running for governor. 
+The worst part is that no one would care if you died!
+“Hello?” a familiar voice called out.
+The politician panicked more. 
+No one can see him like this. 
+Tears streamed down his face, making everything get worse.
+“Are you okay?” The voice was gentle, but he could barely hear it over his fear.
+The politician wanted to respond, but he had no air left.
+“Breathe.” The voice grew closer, soothing yet firm.
+The politician looked up with blurry eyes at the figure. 
+They were wearing a black shirt.  He jumped. 
+The assassin found him again.
+The politician covered himself with his arms, his voice a pathetic plea. “Please don’t kill me!”
+He waited, but nothing happened.
+“Why would I ever do that?” The voice was calm yet sounded betrayed.
+He heard the shuffling of feet. “Hey.” The voice was beside him now. “Wherever you think you are, you’re not. We are about to start the governor’s debate. I’m your opponent.”
+The politician’s breathing slowed slightly. 
+“My… my opponent?” His voice was broken.
+He felt a hand touch him, and he flinched, startled.
+“Sorry–uh–it’s Cassander. Remember me?”
+The politician gave a shaky laugh and began to cry more. “Sorry.”
+Cassander laughed, the sound light and airy. “Looks like you needed me then.”
+The politician smiled weakly, looking up at the angelic figure before him.
+Cassander smiled, “Tell you what? I’ll make sure to call you more often. You don’t have to be alone anymore.” 
+The kid still treated him with such kindness. He didn’t deserve it. What would Cassander do if he ever realized how dirty his hands were? He doesn’t think he could bear the answer.
+
+Present…
+The politician’s venomous glare cut through Cassander’s accusations. “You have no power here.”
+The crowd of reporters, eager for the latest scandal, had swallowed the politician’s deception whole, their trust a testament to his manipulative prowess. 
+But Cassander remained unyielding, his sense of justice a burning flame.
+Cassander shifted. The politician barely acknowledged this, his attention elsewhere as if dismissing him as insignificant. 
+To keep him in his place. 
+But then, without warning, Cassander’s hand connected with the politician’s cheek with a resounding smack.
+The sound reverberated between them, a tangible reminder of the tension that hung in the air.
+Cassander stood there, stunned by his actions, tears welling in his eyes as he stared at the politician in horror. The politician’s face stung with the sharp pain of the slap, his hand instinctively reaching to touch the burning sensation left behind. 
+A few reporters turned to view the drama. 
+The politician stood frozen, shame washing over him. The tension in the air was palpable, like a spring ready to pop.The crowd held their breath, waiting for the next move.
+He would have never imagined that the timid kid who once dreamt of ruling by his side would have the audacity to slap him. 
+Until now, the boy had been complacent, content to be the runner-up, kind to the elder, seeking his advice, a figure to be molded and shaped. 
+Now, he was a threat to his carefully crafted plan.
+And yet, despite the humiliation of being slapped by someone he once considered inferior, the politician couldn’t help but feel a begrudging respect for Cassander.
+ Here was a man who knew his worth and refused to bow to anyone, not even to the politician himself. 
+Instead, Cassander stood tall, head held high, a symbol of unwavering resolve.
+
+12 Years Ago…
+Cassander held his head high, moving a rook on the board.
+“One day,” Cassander began, “I’m going to be just like you!”
+The politician smiled, “How so, squirt?” He quickly advanced his knight and took the rook.
+Cassander whined. “I’m sixteen now. I’m not a squirt!”
+The politician laughed and repeated his question, “How do you want to be like me?”
+Cassander’s face lit up with admiration. “Firstly, even though you’re from a noble lineage, you treat everyone kindly!”
+He paused to look at the game, moving his pawn to take another.
+Then, he began listing the politician’s feats on his fingers. “You give to the poor, own up to your mistakes; you’re known for your honesty. And you expose corrupt politicians!”
+With much vim and vigor, Cassander jumped up and flexed his nonexistent muscles. 
+“I’m going to be as strong and as cool as you one day!”
+The politician chuckled, his eyes drifting to the game as he tried to mask his shame. 
+Nothing about him felt strong. He was a puppet to his country’s demands. 
+He moved his castle to allow for Cassander’s trap to work.
+Cassander moved a rook gleefully. “Checkmate!”
+The politician laughed.
+He wasn’t about to crush the kid’s dreams.
+
+Present…
+“I can’t believe I ever looked up to you,” Cassander’s voice dripped with anger. 
+The politician’s face shifted into a dark look, plotting and anger seeping from every pore. 
+The politician’s eyes gleamed with a twisted satisfaction. 
+If Cassander acted on his fury and sought revenge, he could revel in his downfall.
+But as swiftly as the dark look appeared, it vanished, replaced by a cold, impassive gaze. 
+Cassander’s disappointment was palpable, his frustration mounting that his adversary refused to descend to his level.
+The politician considered other methods.
+ He could arrange for Cassander to disappear, and stage a freak accident to rid himself of the threat.
+No. 
+The thought of erasing the last remnants of his past was unbearable. 
+Instead, he resolved to dismantle Cassander’s resolve. 
+He could drag Cassander through the mud, burden him with the weight the politician had long carried. 
+Cassander would make the perfect right-hand man—an obedient queen, capable of moving through the political landscape. His best piece could be reclaimed.
+The man before him was far from the boy he once knew. 
+Despite his trials, Cassander still was free from the chains of corruption that weighed down the politician so heavily. 
+The bitter realization sparked a pang of envy. 
+After all, once a person compromises their morals, their life is irrevocably stained.
+“You really should’ve stopped while you were ahead.” The politician sneered. 
+He smiled victoriously at his hotheaded opponent.
+Cassander’s gaze flickered between fury and concern, a silent rebuke of the politician’s path. 
+Would Cassander pity him if he saw through the façade of strength to the guilt festering beneath? 
+No. 
+There was no pity; no sympathy for the man who had betrayed him. 
+And yet, in that absence of compassion, he knew that Cassander’s indignation would only strengthen his resolve. 
+He had a plan.
+The politician raised his voice to draw the crowd’s attention, ready to strike his final blow. “I would never trust such a traitorous man with this country.”
+As the faces of the crowd turned their bitter gaze towards the two of them, Cassander froze, betrayal apparent on his face. 
+Cassander did not meet the politician's eyes as he backed away. “You may have fooled everyone else, but I can see through your lies.” 
+He turned away from the politician, preparing to leave, but paused.
+The politician felt a pang of regret, but quickly buried beneath his well-practiced mask of indifference. 
+The memory of their last conversation echoed in the politician’s mind. A reminder of the chasm that now separated them.
+
+2 Years Ago…
+The politician sat at the foot of his bed, his gaze fixed on the crimson rug. 
+A knock echoed through the silence.
+“Come in,” he murmured, his voice barely a whisper.
+As the door creaked open, he looked up, attempting a semblance of confidence for the first time in years. 
+Cassander stepped in, his voice tinged with nostalgia. “Boss?”
+The politician breathed heavily and smiled sadly. “Hi, Cassander.”
+Cassander enveloped him in a tight hug. “You missed our call—I was worried, so I came to check on you,” he said, his voice tinged with concern.
+The politician’s hand found its way to Cassander’s back, a silent attempt to comfort himself with the warmth of the embrace.
+ He had missed more than a call; he had missed a lifetime. But he couldn’t bring himself to say that. 
+“Yeah. I’m sorry.”
+Cassander pulled back, his eyes clouded with worry. “Are you sure you’re okay? You’ve been avoiding everyone.”
+The politician hesitated, then nodded. “Just tired.”
+Tired of everything, but he couldn’t voice that. 
+Not to him. 
+Not to Cassander.
+Cassander’s expression softened with a deep understanding.
+“You know that I'll always be here for you, right?” 
+The politician nodded, but in his heart, he knew he could never burden Cassander with the weight of his sins. 
+He knew he had to face his actions alone, even if it meant severing ties with the only relationship he had left.
+It was the inevitable burden of being a politician. 
+He couldn’t keep Cassander tied to his darkness any longer.
+
+Present…
+Cassander had been his one ally, the only person who had truly believed in him. 
+Now, the politician stood alone, his web of deceit creating an insurmountable divide.
+“I’ve underestimated you, Cassander,” he admitted, the facade of arrogance slipping. “But you’re still too naïve. The world isn’t as black and white as you believe.”
+Cassander’s eyes blazed brightly. “Maybe not, but I’ll fight for what’s right—even if it means bringing you down.”
+The politician watched as Cassander walked away, his steps unwavering despite the odds stacked against him. 
+Cassander would not give up; he would fight for the truth with every fiber of his being.
+As the door closed behind Cassander, the politician turned back to the press, facing the expectant crowd. He forced a smile before turning to take his leave. 
+The game of chess was far from over, and the politician knew he had to stay one step ahead. 
+Yet a small voice whispered that perhaps, in the end, it was Cassander who held the true power.
+The politician let out a hollow laugh that bubbled up deep within him as the conference room doors closed behind him. 
+He hadn’t been lying when he said there was a traitor in the crowd; he just hadn’t specified it was him. 
+He was a pawn for another government, and this event had just secured his candidacy. 
+All the corruption could be eradicated in the name of a new nation.
+The politician stepped into his limousine, cameras flashing. 
+Reporters asked how he felt about the events. 
+He felt exhilarated to find a worthy opponent, but he wasn’t about to admit it.
+He was a puppeteer, pulling the strings of fate, manipulating pieces on the chessboard. 
+But with each move, the weight of his sins pressed further down on him like an iron that threatened to crush him. 
+The politician paused, leaning back in his seat. He closed his eyes, allowing himself a moment of respite.
+Even in the darkness, the image of Cassander’s betrayed look haunted him; a constant reminder of the innocence he had sacrificed on the altar of ambition. 
+He had become the villain he once swore to defeat, swallowing the bittersweet pill of corruption to do so. 
+He had felt it was necessary, but now, he realized there might have been another way.
+Cassander was a good man, untainted by corruption and greed.
+In the cold embrace of luxury, the politician realized that he was to blame for driving the boy away. 
+He waited for years for Cassander to come crawling back with dirtier hands and an understanding of the world he lived in. But it never happened. 
+So, he did it for him. 
+It made him feel terrible.
+At times like these, he considered retiring from his violent ways. 
+For ten long years, he had waited for this moment of triumph, but now that it was within his grasp, he questioned the cost of his victory. 
+The kingdom lay at his feet, but at what price had it been won? 
+Was it worth it?
+He couldn’t shake the feeling that he had lost a son along the road he took. 
+It weighed heavily on his soul. It whispered that no matter how sweet the victory, it could never erase the stain of his betrayal. 
+Tears dripped down his shaken figure. Victory had never felt as sickening. 
+The politician broke down further, alone in his agony.
+He pulled out a picture of him and a sweet young boy—the son he had always bragged about like a proud father. 
+But that boy no longer existed. No one in that picture did.
+“Well,” he whispered, a sad smile playing on his lips as he caressed the photo. “That’s checkmate.”
+
+
+        </div>
+    </article>
+
+    <!-- FEED THE BIRDS -->
+    <article id="feed-the-birds" class="story-content" hidden>
+        <button type="button" onclick="hideStories()">← Back to Writing</button>
+        <h2>Feed the Birds</h2>
+        <p class="story-genre">Supernatural Horror</p>
+
+        <div class="story-text">
+        Feed the Birds
+
+The lanyard landed on the concrete with a plastic clack. The laminated badge stared up at him: Peter McCain, Security Guard. Now it might as well have read unemployed. Peter sighed, shifting to look at his scuffed red boots, coins clanking in his pocket from tips that day. The park was old, petrichor wafting in the thick air. A deep mist rising from the dimly lit grass. A lonesome pond stood placid in the central square, a few geese hissing about. Not a person in sight.
+
+Peter walked a few more steps before sitting with a creak, his weight shifting on the planks of the old bench. In front of him was an old wooden sign post, leaning like Pisa against a coin slotted bird feeder. The bleeding font worn from ages of weather read, ‘Do not feed the birds.’ The wind blew gently against the sign, swinging faintly. The old bird feeder had cracked glass, mossy wood, and a rusted opening. He doubted it would actually work.
+
+“Feed the birds, eh?” He muttered to himself. A pigeon cooed, landing in front of him. The pigeon had three scars wrapping around its face, as if a cat had gotten ahold of it and failed to take the final blow. But still, he was envious. “Must be nice. With your wings. No need for money if you're a bird.”
+
+The pigeon flapped its wings indignantly, hopping closer to the bird feeder. Peter, despite himself, found a smirk twitch against his lips. “It couldn’t hurt to give just one starving pigeon food.”
+
+He stood. He was already unemployed, what else could they do? Arrest him for feeding some birds? 
+
+The coin inserted easily enough. The turn of the knob was smooth and cool against his hand. The machine swallowed the coin greedily, dispensing the dark seed and dried corn. The seeds smelled like old pennies and something else he couldn't place. Must be the rust, he thought.
+
+The pigeon hopped forward, tilting its head. He gently bent down and set the seeds in a pile before him. The bird happily took the gift, pecking at the seeds with the strange deliberation a bird has. 
+
+“Sassafras.” Peter muttered. “I'll name you Sassafras.”
+
+His knees cracked and popped as he arose. He turned to leave, spotting the geese sneaking closer to the food he just dispensed. The geese had crept closer, but they stopped a few feet from the pigeon, hissing at the grass. Sassafras didn't look at them. “Eat quick if you want any food.”
+
+Behind the clack of his boots, a little patter followed down the road. As he turned the corner, he spotted Sassafras walking after him, one claw in front of the other. Peter stopped. The bird stopped. He walked faster. The bird kept pace. "Persistent little thing," he muttered. But he didn't shoo it away. 
+
+The bird followed him home, waiting as his door closed shut for the night. Peter showered and tucked himself into bed. He may have gotten fired today. But at least it wasn't a total loss. 
+
+—
+“I'm sorry, Peter, but you aren't what we're looking for.” Peter sighed. 
+
+This was his third interview of the day. Defeated, he walked out into the rainy skies. A scarred pigeon flew by, cars passed by quickly. His feet walked without knowing the path. Eventually, he arrived along familiar roads. The long stretches of wet concrete trailing towards the park. There were more birds out today, but that was probably because of the rain. 
+
+He had found himself sitting in the same spot as yesterday, bus money in his pocket with nowhere to go, staring at the same sign and bird feeder. The feeder seemed more cared for than he remembered. It had been refilled to the brim, and the glass—which he could have sworn was cracked— was fresh. 
+
+Sassafras landed in front of him, cooing gently. Then, a few more pigeons landed, all with strange ailments. One was missing an eye, one a leg. A few had burns and scars wrapped across their small bodies. A crow cawed in the distance.
+
+He stared at the unblinking bird he had named. The bird hopped closer until it was at his feet.
+
+Peter looked up at the sign: “Do not feed the birds.” He looked around. The park was empty, as usual. No one to tell him no. No one to tell him anything.  Peter walked towards the feeder, inserting coins into the greedy machine. He turned the handle once, then twice, seeds dispensing each time. Peter let the seeds fall to the ground in front of him, not bothering to pick them up.
+
+The geese stay back, leaving the food for the pigeons. The pigeons cawed. Flapping their wings as they gathered into a horde below his feet. Peter stared down, dark eyes glazed over. Enthralled by the mass of feathers that danced before him. A dog’s bark snapped him out of his fervor. His boots shuffled away slowly.
+
+But as he turned his head, the flock seemed to turn with him. Each step forward a step the mass made. He took a step back and like hummingbirds—they flew backwards. Ice ran down each bone in his spine one by one reaching towards his pounding feet. Instinctually, he moved— as fast as he humanly could. 
+
+He didn’t look back—couldn’t. He knew they were following. 
+
+He didn’t stop until he reached his apartment, keys fumbling in shaky hands, breath stuttering.
+
+Peter slammed the door shut with a sigh, locking the deadbolt.
+
+Something was wrong with that park.
+
+He wasn’t going back.
+
+—
+
+Peter groans, foot catching on the sheets beneath him. The dim light filtering through the blinds, blinding him as his eyes open. A flurry of ruffles and clacks, of caws and coos resound from beyond the blinds.
+
+Peter’s hands shake. But he decides to ignore it as he gets ready for another day of job hunting.
+
+Peter reaches towards his scuffed red boots, slipping them on by the door. A feather slips through the mail slot. A grey blue that floats down, back and forth before landing in front of him. Despite himself, he flinches.
+
+Shakily, he stands. It was just a feather. 
+
+Just a feather.
+
+Peter’s hand touches the cool metal of the door handle: smooth and slick. One turn was all he needed to escape his irrational fears. Slowly, his wrist turned the handle, sweat dripping down his spine. The door creaked open.
+
+Peter froze.
+
+A fury of flocks and murders and kits. Of feathers and feces and chaos contained in the small bodies of hundreds of birds. Hundred. Hundred.
+
+But that isn’t where Peter stalled. It was on his concrete porch: a nest the size of him. Made of straw and stick, of trash and treasure, of whatever a bird valued enough to put into a nest. Worst of all it valued him. In the center of the nest, Peter saw something he thought he had discarded. 
+
+A lanyard. In pristine condition, its string woven reverently into the nest. The laminated badge stared up at him: Peter McCain, Security Guard.
+
+Tears welled in his eyes, his heart skipped a beat. His muscles spasmed, his fist clenched. A scarred bird landed in front of him. Sassafras.
+
+Peter grits his teeth. “Get out of here.” 
+
+The bird tilts its head. Then hops forward. Peter retreats, back hitting his door. The bird hops forward once more, almost as if to say, ‘You wanted this.’ before flying off. The birds take off one by one, leaving only the dirty streets evidence of their torment.
+
+Peter collapsed to the ground, nest before him. He looks at the badge, it belonged to the nest now. It seemed to call his name. 
+
+Peter McCain. Security Guard.
+
+Peter McCain.
+
+Peter.
+
+Mine
+
+—-
+
+The construction site was loud—busy. It was no place for a bird to be. Too many moving objects. Too many people. It was the perfect place for Peter to get a job.
+
+“So, Peter.” The site manager handed him a coffee, “Tell me about yourself.”
+
+
+Peter sipped the dark liquid with a reverence of a survivor. “Well, I’m a hard worker, sir. I have a degree in architecture. I—”
+
+Peter looked down at the dark liquid, it sloshed with his shaking hands. He looked up to the site manager, a flurry of movement catching his eye behind the man.
+
+Peter froze.
+
+“P~~~”
+
+No. They followed him. His breath stopped.
+
+“Pe~~”
+
+They can’t have. They wouldn’t have. He was just imagining things.
+
+“Peter?” 
+
+Peter’s eyes met the site manager’s. Peter smiled. “Sorry. I lost track of what I was saying.” The site manager laughed. “It happens to the best of us.” Peter forced out a small laugh as well, taking a sip of his coffee. 
+
+He froze. It was dry—dusty, made of something other than liquid.
+
+Peter reached a hand to his mouth.
+
+His breath turned to ice in his lungs as he pulled out the object in question. It was long and stringy, wet from saliva, but Peter recognized it immediately: a feather.
+
+The site manager laughed, “I didn’t know you were a magician.” But Peter wasn’t laughing, instead he  was looking at the cup of feathers in his hand.
+
+A claw pressed into his shoulder, then a second.
+
+Slowly, Peter turns to see Sassafras on his shoulder. The bird screeches, and a wave of birds crashes into the construction site.
+
+People scream. Machines groan. A beam snaps and falls from the weight of hundreds of birds.
+
+Peter drops his cup and runs.
+
+The souls of his feet taking him away from the destruction. Away from what he was sure was all his fault. The claws on his shoulder tighten, drawing little beads of blood. Peter shoves the scarred bird off him.
+
+His lungs burn, his legs ache, but he doesn’t stop. Not until he is far away from that cursed place.
+
+—-
+
+Peter shivers, walking around the alleyways of the dark city, clutching his phone. 
+
+He had finally gotten away from all the birds. But now, he knew he had to hide. There were birds everywhere in the city. But it seemed to be only the crows and pigeons under Sassafras’ regime.
+
+That’s it. 
+
+He laughs sharply. 
+
+That’s it. 
+
+That’s it
+
+Peter looked down at his phone where he had texted his friend an hour ago. His friend, who lived out in the nearby jungle, had finally responded: ‘On my way’ just a bit ago. Peter had yet to see a bird.
+
+He sighed. Sitting on the curb, adrenaline worn off, everything aching. 
+
+When the car finally came to pick him up, his friend ran out to give him a hug. “Peter, are you okay? You look terrible.” Peter just nodded. His friend wrapped him in a blanket and helped him into the car. Peter stared blankly out the window.
+
+As they left the alleyway, Peter saw eyes of some sort out of the corner of his own.
+But he was just seeing things. He was crazy, after all.
+
+His friend smiles. “It’s okay, Peter. You’re safe now.”
+
+Peter smiled. He believed him.
+
+—-
+
+Peter had fallen asleep on his friend's couch, a light blanket on top of him. But now, as he stirred, there was a deep weight on his chest. Slowly, Peter opened his eyes. 
+
+Strong, curved talons gripped his blanket. Green feathers, trailing up to a cyan blue that seemed to glow in the dim light. The parrot’s black beak was near inches from his face. Peter’s neck spasmed. 
+
+He called to his friend.“Sh—”
+
+“Graak!” The parrot interrupts. Bumping its head into his. “Ow.” Peter rubs his throbbing head. This was normal. He was in the jungle. Parrots weren’t pigeons. He was fine.
+
+“Alone.” the parrot mimicked. “Raa. Alone.”
+
+Peter froze. “What do you want?”
+
+“Sassafras. Aaaa.” 
+
+Electricity ran down through him from his head to his toe. 
+
+“How do you know that name?”
+
+
+“Sassafras.” The green bird repeated. Peter gritted his teeth. “How do you know that name?”
+
+“Sa—” Peter lunged. His hands on the bird's neck. 
+
+His hands closed. Something small gave way, a wet snap muffled by feathers. 
+
+“Ours…” It croaks.
+
+The bird went limp in his hands.
+
+Peter froze. What did he just do?
+
+Suddenly, the corpse begins to bubble. Then melts in his hands into a pile of fluffy down.
+
+Peter stares at the down for a minute before he remembers his friend.
+
+Peter stands, down flying into the air as he throws off the blanket. He runs around the house, opening every door.
+
+“C’mon. C’mon.”
+
+Finally, he makes it to the kitchen and freezes.
+
+There his friend lay on the floor, eyes glazed over and still. Upon their neck was a necklace of beaded blood, patchy and drying. Dead.
+
+“No.”
+
+Tears run streaks down his dirty face.
+
+Before he can even think, he runs.
+
+Runs out the door, the image of their death in his head. What could he even tell the police? A parrot killed his friend? They’d think him crazy.
+
+He steps off the curb. Honk! Peter turns and freezes, a white van headed straight towards him.
+
+Peter closes his eyes, waiting for the death that was surely to come. But soft, almost feather-like hands grab him. He feels weightless for a moment. Then, he opens his eyes.
+
+The van has passed, he’s alive, sitting on the curb. And before him, a large, dark feather the size of his arm floats down.
+
+Peter clenched his fists. He has had enough.
+
+—-
+
+The sack of coins jostled as Peter walked into the park. Coins he had borrowed from his deceased friend. The sun had just set, the lights had just lit for the night. The park smelled of petrichor and rot; of copper and oak.
+
+The birds cawed and cooed, landing one by one in front of his target: the bird feeder.
+
+Peter stood in front of it, reverently slipping the first coin into the slot. But he did not turn the handle. He looked towards the sign, ‘Do NOT Feed the Birds.’ It felt as if the warning was even louder.
+
+He had nothing left to lose. Peter turned the handle. Dark, almost liquid seed flowed from the feeder. The birds flapped their wings, as if to celebrate. Peter slipped another coin in, and the machine swallowed. 
+
+One by one Peter fed the machine, over and over it swallowed and gulped and took every bit of money Peter had left.
+
+One by one, the birds came down to eat. The seeds began to shift and form. The air became ice cold. Something dark grows out of the corner of his eyes, with mighty wings and feathered hands. Something with many eyes. 
+
+Peter didn’t look up. 
+
+He just kept feeding, his bag growing lighter.
+
+Finally, the last coin entered the machine’s mouth and with a greedy turn, it bled more seed.
+
+Peter looked up at the creature and smiled.
+
+“I’m ready”
+
+—-
+
+The sun shone brightly on the park that morning. Children playing by the still fountain, tossing coins and making wishes. Adults talked while walking their dogs along the concrete paths that wound around the dewy grass.
+
+A mossy bird feeder with cracked glass sat nearby a bench. A crooked sign read, ‘Do not feed the birds.’
+
+Under the old boots lay a lost shoe.
+
+A scuffed red boot.
+
+It was a beautiful day outside. One child dragged their mother to the bird feeder.
+
+“Mommy, can we feed the birds?
+
+        </div>
+    </article>
+
+    <!-- THE BURNED -->
+    <article id="the-burned" class="story-content" hidden>
+        <button type="button" onclick="hideStories()">← Back to Writing</button>
+        <h2>The Burned</h2>
+        <p class="story-genre">Historical Fiction</p>
+
+        <div class="story-text">
+ The Burned
+
+“Brother, we need to leave,” Achrayut begs, “It is no longer safe here.” Gideon laughs as he helps me gather my things for the day. “Please, brother. As the eldest, I know best. We stay here, in our home, that we earned with our own money.” Gideon glares at my brother, sorrow in his eyes. “Do you know how hard we worked for this life—I worked for this life? We were orphans, on the street. Now that we finally have a home, you want to abandon it? For a threat that won’t even reach our small town.”
+ Achrayut holds up the newspaper for the day. “ Look! They are calling for the killing of Jews! We are Jewish! Brother, please! We need to flee this cursed country. Leave Germany!” Desperately, he points towards me. “For our brother. He’s too young to go through this!”
+ Gideon laughs. “Please, you are just a coward. We fight for our land. Like I said, the soldiers aren’t going to come this far.” I wish my brothers would stop fighting. This has been a cause for tension in the whole town. Everywhere I go, non-Jews and Jews are fighting. They are being kicked out of establishments, beaten, and refused food. The only kind people left are the sweet store owners, the baker, and a few of the elders. 
+They say that I am too young to understand, but I understand perfectly well. Most people don’t want us here.
+As my brothers continue to argue, I go and open the door. “Bye!” I say as I leave, heading towards the forest to play. According to my brothers, I’m too young to work, but I disagree. I can take care of myself on my own. My brothers are just too protective of me. Which I guess I understand. We were living on the streets until a few years ago.
+I kind of miss those days, though. When we were together all the time, playing. Even when they held multiple jobs, they always made sure I was never alone. Now that we have a home, though, I’m left alone to play in the forest. Well, that was until I met a little puppy a few weeks ago.
+The poor pup was stuck in a hole, and I helped her out. Ever since, every time I go to the forest, I’m greeted by a small shepherd dog.
+Just as expected, a small dog snout pops out of the brush when I walk by. “Hey there, girl!” I say excitedly. The puppy runs out to greet me as I kneel. My pup jumps up to lick my face, causing me to giggle. “Hey! That tickles!” The puppy continues to lick me for a few more seconds before sitting in front of me.
+“Are you ready to play?” I ask as she spins in a circle. “I’ll take that as a yes.” This began my daily schedule of playing till the moon rose. We play in the creek, run around, and climb trees until the sun sets. It was enjoyable, but I still miss playing with my brothers. However, they were busy working for my good. The thing is, I’ve never cared about having money; I’ve always just wanted my brothers. 
+“You know, Pup,” I say, lying in the grass, staring at the moon. “I wish I could just prove myself to my brothers. Then they would leave this place. Go somewhere safe, like America.” My pup curls herself up next to me, helping me forget about the problems of this world.
+Staring at the clear night sky, the moon gazes down at me. It truly was a beautiful night. As I look over to where my village would be, however, I notice weird black clouds beginning to form above it. They were looming. They were an unpleasant sight. The longer I look, the bigger the clouds get. That’s when I realized my brothers were in danger. I turn to my pup and say, “Stay here.” When I know she won’t follow, I get up and run towards my village.
+The closer I got to the village, the worse it got. First came the heat; it felt like I was running into a fiery furnace. Then came the ash—the little black snow that burned when it touched my skin. Before long, it became harder to see in front of me as that black smoke began to swirl around me and creep into my lungs. When I finally reach where the forest meets the town, I witness a horrible sight. Flames engulf every house, touching the sky and dancing in some sadistic joy. I survey the village, looking to see if I see anyone alive. What I saw were the tall shadows of soldiers next to something on the ground. One of those shadows looks towards me, and I duck into a bush.
+This was not good. I did not know what to do. Where were my brothers? Were they okay? All these thoughts raced through my head as I hid in the bush. I barely began to notice that one of the soldiers was coming closer. I couldn’t breathe. All I could feel was worry as I tried not to make a sound. My heart raced as the gigantic shadow of the soldier loomed over my hiding place.
+I look up, and our eyes meet. They were the eyes of someone who was terrified of themselves. He was young, about the age of my brothers. I did not know what to think of him; all I could do was freeze. He looks at me, and I do the same. Neither of us speaks nor moves from our place. Another obscure figure came over, their faces more cruel, older, and tired.
+“ Schneider. Do you see anything?” The man asks in a gruff voice. The younger man, Schneider, looks away from me and to the other soldier. “No sir. It was only an animal.” The older one grumbles and mutters something under his breath.
+“Very well, then. Let’s get a move on. These prisoners won’t transfer themselves after all.” Schneider salutes the older man. “Affirmative captain.” and walks away.
+The older man stands there, staring right at the bush I’m hiding in. “Animal my butt. I know you’re there, child. Just be grateful that I don’t want to have to drag around a screaming kid. You’ll die on your own anyway." The older man says this as he moves the brush with his gun. This revealed my hiding spot to him. The captain surveys me up and down. "Too young to even be useful. Good riddance.” The older man moves his gun out of the way, and the branches move back into place.
+As the captain walks away, I release a breath that I didn’t even realize I was holding. There I sat until the soldiers left, my eyes closed, focused on not making another sound. I hear a gunshot in the distance. That was the last sign of the soldiers.
+When I knew they were truly gone, I let out a sob. The fire was beginning to burn out a little at a time, but that didn’t matter at the moment. Fear still struck me in place. I could not move to check for others. I did not know who had died or where everyone was. All I can do is cry like the frightened child I am.
+I eventually tire of crying and fall asleep; nightmares haunt my dreams. When I woke, the sun was already high in the sky, a heavy weight on my chest. I look up to see my pup sleeping on top of me, guarding me from nightmares and soldiers.
+I let out a loud cough, and my pup awoke, nuzzling her head with mine. She was dirty. Covered in soot. I realize I probably am as well.
+I begin to sit up and hold my pup in my arms. She comforts me as I continue to cough violently. It felt as though the fire itself had crawled into my lungs to finish me off. When the coughing spell ended, my pup hopped off of me, and I stood up.
+What I saw made me feel as though I should have stayed lying down. All that was left were the burned remains of my town. Corpses lay randomly around the street. What if one of those is my brother?
+I ran to them, checking to see if anyone had survived. I see the baker and my neighbor: the store owner and the street kid; the kind lady who helped me in a bind once; and the cruel man who always kicked me out of his shop. Whether they were for us or against us, they all died. As I looked around the burnt buildings, I found that many of the kids my age had been trapped in the buildings, leaving very little of themselves behind. No house had been spared.
+I climb over a ruined brick wall to see a cold sight. There was a young boy, younger than me, trying to get out of the rubble of his house. His legs and arms were severely burned. I ran to him, trying to lift the rubble. I manage to get some off, but there is much more stuck on top of him. I need to help him. 
+“Please. Help. I want my mom. I'm hurt.” The young boy cries out. I squeeze his hand gently. “I’m trying. I’m going to get you out. Just hold on a bit longer.” I scan around the area. I see a metal fireprod, strong enough to force the remaining rubble off. I picked it up. It was still hot from the previous night, but I kept my hold on it. I position it under the big log, holding his foot hostage, and lift it. I then pick up a brick and place it where I had been holding the fireprod down to keep the log in place. I pull the kid out of the burned house and hold on to him. 
+The boy cries in my arms—pain with every movement. I look at him, “Shh. It’s okay. Everything is okay.”
+The boy shakes his head. “No. It's—I'm so dizzy.” The boy moves his arm weakly to hug me. I look down to see the pool of blood under his leg.
+ 
+I was horrified. I remember when I had cut my arm badly, and a kind lady assisted me. She told me that I couldn't lose too much blood, or I could die and leave my brothers all alone. The lesson stuck with me, but now I don’t know how to feel. I didn’t know how to help this boy. 
+The kid passes out but is still breathing. I cry out for help and wait, but nobody comes. Not even the sound of another person pierces the silence.
+“Please don’t die. Please!” I begged the young kid, but he couldn’t hear me. The child's breath stilled—skin ice cold. “Hey, hey! Wake up!” I beg. It was too late. I know that deep down. I still couldn’t help but mourn such a young child dying. He had the rest of his life in front of him. Those soldiers took it. 
+I hear a loud, thumping noise in the distance, like a giant bird flapping its wings. As I look up at the sky, I see a small dot in the sky, coming closer to this town. I hear a bark, and I look down from the sky to see my pup running towards me.
+“Hey, it’s okay.” I say, picking her up and holding her in my arms. As it got closer, I realized that it was one of those helicopters that I saw in the newspaper that my brother always read. I decided to stand my ground. I have nothing left to lose after all. 
+I watch as it lands, soldiers coming out of it.
+Then I saw a sight I thought I’d never see again. I see my brothers. I ran to them, not caring whether or not it was safe. Still holding my puppy, I yelled, “Gideon! Achrayut!” 
+The two turn and look at me. As I got closer, I realized the soldiers were American. 
+“Brother!” Gideon shouts. They run towards me as well, and we meet in the middle, three brothers and a puppy, embracing each other. “How are you alive?” I ask, tears rolling down my face.
+“The Americans surprised the soldiers and took us all back to their camp. We volunteered to look for survivors in our village.” Gideon smiles at me.
+I look at him sadly and say, “I’m the only one. I tried to save them, but I failed.”
+Achrayut looks at me sorrowfully, “Hey. It’s okay. You tried. That’s all that matters. We’re together, right?”
+I nod my head, yes.
+One of the soldiers came up to us. “You were a good kid. I’m surprised you survived. How old are you?”
+“Seven,” I tell him, glad he can speak my language. 
+“Wow, you did well.” He smiles. I smile back, then remember the other kids. 
+“Um. I tried helping this kid, who was younger than me, but he lost too much blood. I’m pretty sure his parents were taken with those soldiers.”
+Gideon looks at me with sadness in his eyes. “Do you know who?” I paused. I didn't know their names. He hugs me, not waiting for a response.
+“I’m just so glad you're okay. These nice soldiers are going to help us live safely. I was mistaken, and I’m so sorry.”
+ I hugged him back, relieved.
+I am finally safe.
+
+        </div>
+        
+    </article>
+<!-- I WISH -->
+<article id="poem-i-wish" class="story-content" hidden>
+    <button type="button" onclick="hideStories()">← Back to Writing</button>
+
+    <h2>I Wish</h2>
+    <p class="story-genre">Lyrical Poetry</p>
+
+    <div class="story-text">
+I wish I could be a bird of flight.
+I'd fly into the dead of night
+I'd build a nest up so high
+That dawn would break from the sky
+And bring me love then say goodbye.
+
+I wish I could be a tree
+That loves the Earth and drinks the sea.
+I'd be the host of peaceful sleep
+To all those beneath my blossoms and leaves
+That learnt to love in the summer breeze.
+
+Drifting
+Drifting
+Peacefully
+I wish I could be
+Drifting
+Shifting
+All Between
+I wish I could be.
+
+I wish I could be a hawk in the sky
+Flying up so high
+And when I see you standing there
+I'd never have to say goodbye
+Even though I may be alone
+I will watch your life go by
+
+I wish I could be a creek
+Flowing gently to a beat
+A symphony of lucid dreams
+Wandering off to peaceful sleep
+The seasons pass without me.
+
+Drifting
+Drifting
+Peacefully
+I wish I could be
+Drifting
+Shifting
+All between
+I wish I could be
+
+And yet I stand on solid ground
+Unchanging to the world around
+Drifting from the lights of day
+Quietly I hear you say
+Rest my love, and sleep
+
+Drifting
+Drifting
+Peacefully
+I wish I could be
+    </div>
+</article>
+
+
+<!-- APOPTOSIS -->
+<article id="poem-apoptosis" class="story-content" hidden>
+    <button type="button" onclick="hideStories()">← Back to Writing</button>
+
+    <h2>Apoptosis</h2>
+    <p class="story-genre">Experimental Poetry</p>
+
+    <div class="story-text">
+You divide your time
+Like cells going through mitosis
+Your toxic DNA
+Doesn't need to replicate
+You know I'm right
+Let me give you a diagnoses
+Your a tumor
+A cancer
+Caught by Apoptosis
+A blister
+That boils
+'Till it's ready to
+Pop-Pop-pop-poptosis
+I'm coming at you like I'm apoptosis
+A
+Pop-pop-poptosis
+So hot you'll boil
+And you'll turn to fragments
+I'd try to fix you
+But your just too broken
+So I'm coming at you like I'm apoptosis
+A
+pop-pop-pop tosis
+Won't let you go through mi-i-tosis
+A
+Pop-pop-poptosis
+Coming at you like apoptosis
+    </div>
+</article>
+
+
+<!-- HADES -->
+<article id="poem-hades" class="story-content" hidden>
+    <button type="button" onclick="hideStories()">← Back to Writing</button>
+
+    <h2>Hades Wasn't Such a Monster After All</h2>
+    <p class="story-genre">A Thought on Greek Mythology</p>
+
+    <div class="story-text">
+When the fall of the Titans came
+Hades, Poseidon, and Zeus drew straws
+One to rule each realm
+The gods, the sea, and the underworld
+Hades drew the shortest straw
+So he was doomed to guard the underworld
+
+Hades does not condemn the souls
+That’s the demigod brothers’ job
+Likewise, each of us draws straws
+Waiting for one of us to fall
+The one who falls must stay below
+Becoming one of many lost souls
+
+Hades fell in love with Persephone,
+Demeter disapproved
+So he took Persephone underground
+Then he was lonely no more
+
+Some of us might fall in love
+Never able to be allowed together
+Each of us should take a chance
+Or be left lonely forever.
+    </div>
+</article>
+
+
+<!-- CHAOS GETS HURT -->
+<article id="poem-chaos" class="story-content" hidden>
+    <button type="button" onclick="hideStories()">← Back to Writing</button>
+
+    <h2>Chaos Gets Hurt</h2>
+    <p class="story-genre">Experimental / Sound Poetry</p>
+
+    <div class="story-text">
+Chaos Gets Hurt
+Showered by Billiams
+Bods of writing
+Chaos gets hurt
+Abrupted by babies
+Strings of cussing
+Pledged the world
+Ring of athens
+Eater of interns
+King of aphids
+Blood of writing
+Plunged the wall
+Dog is writhing
+Clams give birth
+Easter of maternity
+Chowder of millions
+This time
+    </div>
+</article>
+
+
+<!-- CONFORMITY -->
+<article id="poem-conformity" class="story-content" hidden>
+    <button type="button" onclick="hideStories()">← Back to Writing</button>
+
+    <h2>Conformity</h2>
+    <p class="story-genre">Social Commentary</p>
+
+    <div class="story-text">
+Why has conformity
+Turned the majority
+Into the minority?
+The hypocritic philosophies
+That takes all that speak free
+And bring them to their knees
+So all can be pleased
+
+It takes the Children of the land;
+builds them a foundation made of sand
+Where they stand
+Until they fall
+Into the hands
+Of the ones who pull the strings
+That seek to please
+With false promises of gold and diamond rings
+
+So they can trap them in their dream
+That never seems to end
+And forms a cage of
+Oblivion
+Confusion
+Depression
+Obsession
+
+An overall madness
+That drive all to sadness
+Where none take the blame
+“So it must be the same
+As before it came”
+They say
+Unsure of which side to fight
+“This is normal,
+Right?”
+    </div>
+</article>
+</section>
+
+        
+<section id="resume" class="page">
+    <h1>Resume</h1>
+    <p class="resume-intro">
+        Education, professional experience, and technical skills.
+    </p>
+
+    <div class="resume-section">
+        <h2>Education</h2>
+
+        <div class="resume-item">
+            <h3>Bachelor of Science in Computer Science</h3>
+            <p class="resume-meta">
+                Murray State University | Murray, KY
+                <br>Expected December 2028
+            </p>
+            <ul>
+                <li>Minors: Game Development and Graphic Design</li>
+                <li>GPA: 3.50</li>
+                <li>Bursar Scholarship and President's List</li>
+                <li>Clubs: Women in Computing, Association for Computing
+                    Machinery, Founder and President of the Video Game
+                    Design Club.</li>
+            </ul>
+        </div>
+
+        <div class="resume-item">
+            <h3>High School Diploma</h3>
+            <p class="resume-meta">
+                Danville High School | Danville, KY
+                <br>May 2024
+            </p>
+            <ul>
+                <li>GPA: 3.99; Summa Cum Laude; Top 2%</li>
+                <li>Technology Student Association:
+                    Vice President (2020–2024)</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="resume-section">
+        <h2>Experience</h2>
+
+<!-- LINKÖPING UNIVERSITY -->
+<div class="resume-item">
+    <h3>International Exchange Student</h3>
+    <p class="resume-meta">
+        Linköping University | Linköping, Sweden
+        <br>Spring 2027 – Upcoming
+    </p>
+    <ul>
+        <li>Selected to participate in an international university
+            exchange program in Sweden.</li>
+        <li>Expanding academic and cultural perspectives through
+            international study and collaboration.</li>
+    </ul>
+</div>
+
+<!-- ID TECH -->
+<div class="resume-item">
+    <h3>Lead Instructor</h3>
+    <p class="resume-meta">
+        iD Tech | Cleveland, Ohio
+        <br>June 2026 – August 2026
+    </p>
+    <ul>
+        <li>Instructed students ages 10–17 in Roblox Lua,
+            MCreator, GameMaker Studio, Minecraft Redstone
+            engineering, and robotics.</li>
+        <li>Guided students through technical projects,
+            programming concepts, and hands-on problem-solving.</li>
+        <li>Supervised overnight students and supported
+            student safety, communication, and conflict resolution.</li>
+    </ul>
+</div>
+
+<!-- LAFAYETTE ENGINEERING -->
+<div class="resume-item">
+    <h3>Engineering & Computer Science Intern</h3>
+    <p class="resume-meta">
+        LaFayette Engineering | Danville, Kentucky
+        <br>August 2022 – August 2025
+    </p>
+    <ul>
+        <li>Developed software solutions for data parsing
+            and web applications using object-oriented programming.</li>
+        <li>Contributed to interactive human-machine interfaces,
+            testing, debugging, and quality assurance.</li>
+        <li>Worked with front-end and back-end development,
+            CAD, and Ignition HMI software.</li>
+        <li>Participated in company travel to Texas with
+            the LaFayette Engineering team.</li>
+    </ul>
+</div>
+
+<!-- TSA LEADERSHIP -->
+<div class="resume-item">
+    <h3>Vice President — Technology Student Association</h3>
+    <p class="resume-meta">
+        Danville High School | Danville, Kentucky
+        <br>2020 – 2024
+    </p>
+    <ul>
+        <li>Served as chapter Vice President for four years,
+            supporting student leadership and STEM engagement.</li>
+        <li>Competed in technology, engineering, and creative
+            events at TSA competitions.</li>
+        <li>Recognized as a Kentucky TSA State Conference
+            Music Production semifinalist with Petra Phillips.</li>
+    </ul>
+</div>
+
+<!-- CREATIVE WRITING -->
+<div class="resume-item">
+    <h3>Creative Writing Instructor</h3>
+    <p class="resume-meta">
+        Three-Day Instructional Workshop
+    </p>
+    <ul>
+        <li>Taught a three-day creative writing class focused
+            on creative expression and storytelling.</li>
+    </ul>
+</div>
+
+<!-- AVIATION MECHANIC -->
+<div class="resume-item">
+    <h3>Aviation Mechanic Intern</h3>
+    <p class="resume-meta">
+        Three-Day Internship
+    </p>
+    <ul>
+        <li>Participated in a three-day aviation mechanic
+            internship and gained exposure to the aviation
+            maintenance field.</li>
+    </ul>
+</div>
+
+<!-- DREAMFLIGHT -->
+<div class="resume-item">
+    <h3>Flight Training Scholarship Recipient</h3>
+    <p class="resume-meta">
+        DreamFlight Charities
+    </p>
+    <ul>
+        <li>Received a flight training scholarship through
+            DreamFlight Charities.</li>
+        <li>Gained practical experience learning to fly an aircraft;
+            did not complete private pilot certification.</li>
+    </ul>
+</div>
+
+    </div>
+
+    <div class="resume-section">
+        <h2>Awards &amp; Recognition</h2>
+
+    <div class="resume-item">
+        <h3>1st Place — TSA Regional Music Production</h3>
+        <p class="resume-meta">Danville High School TSA</p>
+    </div>
+
+    <div class="resume-item">
+        <h3>Semifinalist — TSA Kentucky State Conference, Music Production</h3>
+        <p class="resume-meta">Kentucky Technology Student Association</p>
+    </div>
+
+    <div class="resume-item">
+        <h3>3rd Place — KET Education Young Writers Competition</h3>
+        <p class="resume-meta">High School Short Story</p>
+    </div>
+
+    <div class="resume-item">
+        <h3>Selected Participant — Governor's School for the Arts</h3>
+        <p class="resume-meta">2023 · Creative Writing</p>
+    </div>
+
+    <div class="resume-item">
+        <h3>National Rural and Small Town Recognition Award</h3>
+        <p class="resume-meta">College Board · 2022</p>
+    </div>
+
+    <div class="resume-item">
+        <h3>Hudson-Ellis Scholarship Recipient</h3>
+        <p class="resume-meta">Blue Grass Community Foundation · 2024</p>
+    </div>
+    </div>
+
+    <div class="resume-section">
+       <h2>Technical Skills</h2>
+
+<div class="skill-group">
+    <h3>Programming & Software Development</h3>
+    <p>
+        Java, JavaScript, Python, Lua, HTML, CSS, XML,
+        Object-Oriented Programming, Data Structures,
+        Web Development, Front-End Development,
+        Back-End Development, XML Parsing, Debugging,
+        Software Testing, AI-Assisted Development
+    </p>
+</div>
+
+<div class="skill-group">
+    <h3>Game Development & Interactive Media</h3>
+    <p>
+        Godot, GameMaker Studio, Minecraft Modding,
+        Fabric API, Yarn Mappings, Game Mechanics,
+        Game Design, Interactive Systems, UI/UX Design,
+        Character Design, Storytelling, Animation,
+        Music and Sound Design
+    </p>
+</div>
+
+<div class="skill-group">
+    <h3>Digital Art & Creative Software</h3>
+    <p>
+        Adobe Creative Software, Procreate, Ibis Paint,
+        Krita, Aseprite, Blockbench, Digital Illustration,
+        2D Art, 3D Modeling, Character Modeling,
+        Visual Design
+    </p>
+</div>
+
+<div class="skill-group">
+    <h3>Robotics, Hardware & Engineering</h3>
+    <p>
+        VEX Robotics, VEX C, Arduino, VR Prototyping,
+        Gyroscopes, Accelerometers, Hardware Prototyping,
+        CAD, Mechanical Construction, Robotics Programming,
+        Interactive Hardware
+    </p>
+</div>
+
+<div class="skill-group">
+    <h3>Systems & Technical Tools</h3>
+    <p>
+        IntelliJ IDEA, Visual Studio Code, NetBeans,
+        Ignition HMI, MATLAB, Excel, VirtualBox,
+        Ubuntu Linux, Client-Server Networking
+    </p>
+</div>
+
+<div class="skill-group">
+    <h3>Creative & Technical Practices</h3>
+    <p>
+        AI-Assisted Programming, Technical Documentation,
+        Rapid Prototyping, Problem Solving, Software Testing,
+        Collaborative Development, Technical Instruction,
+        Creative Problem Solving
+    </p>
+</div>
+        </div>
+    </div>
+</section>
+
+
     </main>
 
+   <footer aria-label="Social links">
+    <a href="https://www.instagram.com/carmindy_creates/"
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Instagram">
+        <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+    </a>
+
+    <a href="https://www.youtube.com/@Carmindy_Creates"
+       target="_blank" rel="noopener noreferrer"
+       aria-label="YouTube">
+        <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+    </a>
+
+    <a href="https://github.com/Carmindy-P"
+       target="_blank" rel="noopener noreferrer"
+       aria-label="GitHub">
+        <i class="fa-brands fa-github" aria-hidden="true"></i>
+    </a>
+
+    <a href="https://www.linkedin.com/in/carmindy-phillips-7a112b333"
+       target="_blank" rel="noopener noreferrer"
+       aria-label="LinkedIn">
+        <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+    </a>
+</footer>
+<script>
+function showPage(pageId, button) {
+    const targetPage = document.getElementById(pageId);
+    if (!targetPage || !button) return;
+
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.toggle('active', page === targetPage);
+    });
+
+    document.querySelectorAll('.navigation button').forEach(navButton => {
+        const isActive = navButton === button;
+        navButton.classList.toggle('active', isActive);
+
+        if (isActive) {
+            navButton.setAttribute('aria-current', 'page');
+        } else {
+            navButton.removeAttribute('aria-current');
+        }
+    });
+
+    document.querySelector('main').scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+}
+
+function showStory(storyId) {
+    document.querySelectorAll('.writing-gallery').forEach(gallery => {
+        gallery.hidden = true;
+    });
+
+    document.querySelectorAll('.story-content').forEach(story => {
+        story.hidden = true;
+    });
+
+    const selectedStory = document.getElementById(storyId);
+    if (selectedStory) {
+        selectedStory.hidden = false;
+    }
+
+    document.querySelector('main').scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function hideStories() {
+    document.querySelectorAll('.story-content').forEach(story => {
+        story.hidden = true;
+    });
+
+    document.querySelectorAll('.writing-gallery').forEach(gallery => {
+        gallery.hidden = false;
+    });
+
+    document.querySelector('main').scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openCharacterSheet() {
+    const sheet = document.getElementById('character-sheet');
+    if (!sheet) return;
+    sheet.hidden = false;
+    document.body.style.overflow = 'hidden';
+}
+
+function closeCharacterSheet() {
+    const sheet = document.getElementById('character-sheet');
+    if (!sheet) return;
+    sheet.hidden = true;
+    document.body.style.overflow = '';
+}
+
+function openArt(image) {
+    const lightbox = document.getElementById('art-lightbox');
+
+    if (!lightbox) {
+        console.error('Art lightbox HTML is missing!');
+        return;
+    }
+
+    document.getElementById('lightbox-image').src = image.src;
+    document.getElementById('lightbox-image').alt =
+        image.alt || image.dataset.title || 'Artwork';
+
+    document.getElementById('lightbox-title').textContent =
+        image.dataset.title || 'Untitled';
+
+    document.getElementById('lightbox-description').textContent =
+        image.dataset.description || 'A piece from my digital art collection.';
+
+    lightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
+}
+
+function closeArt() {
+    const lightbox = document.getElementById('art-lightbox');
+
+    if (!lightbox) return;
+
+    lightbox.hidden = true;
+    document.getElementById('lightbox-image').src = '';
+    document.body.style.overflow = '';
+}
+
+document.addEventListener('click', function(event) {
+    const lightbox = document.getElementById('art-lightbox');
+
+    if (event.target === lightbox) {
+        closeArt();
+    }
+});
+
+document.addEventListener('keydown', function(event) {
+    const lightbox = document.getElementById('art-lightbox');
+
+    if (lightbox && !lightbox.hidden && event.key === 'Escape') {
+        closeArt();
+    }
+
+    if (
+        (event.key === 'Enter' || event.key === ' ') &&
+        event.target.matches('.art-gallery img')
+    ) {
+        event.preventDefault();
+        openArt(event.target);
+    }
+});
+function openAnimation(animation) {
+    const lightbox = document.getElementById('animation-lightbox');
+
+    if (!lightbox) {
+        console.error('Animation lightbox HTML is missing!');
+        return;
+    }
+
+    document.getElementById('animation-lightbox-image').src = animation.src;
+    document.getElementById('animation-lightbox-image').alt =
+        animation.alt || animation.dataset.title || 'Animation';
+
+    document.getElementById('animation-lightbox-title').textContent =
+        animation.dataset.title || 'Untitled';
+
+    document.getElementById('animation-lightbox-description').textContent =
+        animation.dataset.description || '';
+
+    lightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
+}
+
+function closeAnimation() {
+    const lightbox = document.getElementById('animation-lightbox');
+
+    if (!lightbox) return;
+
+    lightbox.hidden = true;
+    document.getElementById('animation-lightbox-image').src = '';
+    document.body.style.overflow = '';
+}
+
+// Close when clicking the backdrop
+document.addEventListener('click', function(event) {
+    const lightbox = document.getElementById('animation-lightbox');
+
+    if (event.target === lightbox) {
+        closeAnimation();
+    }
+});
+
+// Close with Escape
+document.addEventListener('keydown', function(event) {
+    const lightbox = document.getElementById('animation-lightbox');
+
+    if (lightbox && !lightbox.hidden && event.key === 'Escape') {
+        closeAnimation();
+    }
+
+    // Open GIFs with Enter or Space
+    if (
+        (event.key === 'Enter' || event.key === ' ') &&
+        event.target.matches('.animation-card img')
+    ) {
+        event.preventDefault();
+        openAnimation(event.target);
+    }
+});
+
+// Character sheet listeners (element is later in the DOM, so wait for it)
+document.addEventListener('DOMContentLoaded', function() {
+    const sheet = document.getElementById('character-sheet');
+    if (!sheet) return;
+
+    // Close when clicking the dark area outside the sheet
+    sheet.addEventListener('click', function(event) {
+        if (event.target === sheet) {
+            closeCharacterSheet();
+        }
+    });
+
+    // Close when pressing Escape
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape' && !sheet.hidden) {
+            closeCharacterSheet();
+        }
+    });
+});
+function updateDuolingoStreak() {
+    const startingStreak = 1185;
+    const lastConfirmedDate = "2026-12-28";
+
+    const startDate = new Date(lastConfirmedDate + "T00:00:00");
+    const today = new Date();
+
+    const todayDate = new Date(
+        today.getFullYear(),
+        today.getMonth(),
+        today.getDate()
+    );
+
+    const elapsedDays = Math.floor(
+        (todayDate - startDate) / (1000 * 60 * 60 * 24)
+    );
+
+    const currentStreak = startingStreak + elapsedDays;
+
+    document.getElementById("duo-streak").textContent =
+        currentStreak.toLocaleString();
+}
+
+document.addEventListener("DOMContentLoaded", updateDuolingoStreak);
+</script>
+<div id="art-lightbox" class="art-lightbox" hidden>
+    <div class="art-lightbox-content">
+
+        <button class="art-close"
+                onclick="closeArt()"
+                aria-label="Close artwork">
+            &times;
+        </button>
+
+        <img id="lightbox-image" src="" alt="">
+
+        <div class="art-lightbox-info">
+            <h2 id="lightbox-title"></h2>
+            <p id="lightbox-description"></p>
+        </div>
+
+    </div>
+</div>
+<div id="animation-lightbox" class="animation-lightbox" hidden>
+    <div class="animation-lightbox-content">
+        <button class="animation-close"
+                onclick="closeAnimation()"
+                aria-label="Close animation">
+            &times;
+        </button>
+
+        <img id="animation-lightbox-image" src="" alt="">
+
+        <div class="animation-lightbox-info">
+            <h2 id="animation-lightbox-title"></h2>
+            <p id="animation-lightbox-description"></p>
+        </div>
+    </div>
+</div>
+
+<div id="character-sheet" class="character-sheet-overlay" hidden>
+    <div class="character-sheet">
+
+        <button class="character-sheet-close"
+                onclick="closeCharacterSheet()"
+                aria-label="Close character sheet">
+            &times;
+        </button>
+
+        <div class="character-sheet-header">
+            <p>✦ PLAYER PROFILE ✦</p>
+            <h2>Carmindy Phillips</h2>
+            <p>Multiclass Creative</p>
+        </div>
+
+        <div class="character-sheet-body">
+
+            <div class="character-identity">
+                <img src="images/profile2.jpg" alt="Character portrait">
+                <div>
+                    <h3>Character Details</h3>
+                    <p><strong>Species:</strong> Human</p>
+                    <p><strong>Class:</strong> Developer / Artist / Writer</p>
+                    <p><strong>Alignment:</strong> Chaotic Neutral</p>
+                    <p><strong>Background:</strong> Curious Explorer</p>
+                </div>
+            </div>
+
+            <h3>Ability Scores</h3>
+            <div class="ability-scores">
+                <div><strong>INT</strong><span>18</span></div>
+                <div><strong>DEX</strong><span>16</span></div>
+                <div><strong>WIS</strong><span>15</span></div>
+                <div><strong>CHA</strong><span>17</span></div>
+                <div><strong>STR</strong><span>12</span></div>
+                <div><strong>CON</strong><span>14</span></div>
+            </div>
+
+            <h3>Proficiencies</h3>
+            <div class="character-skills">
+                <span>Programming</span>
+                <span>Digital Art</span>
+                <span>Game Development</span>
+                <span>Animation</span>
+                <span>Creative Writing</span>
+                <span>Teaching</span>
+                <span>Problem Solving</span>
+                <span>Worldbuilding</span>
+            </div>
+
+            <h3>Inventory</h3>
+            <div class="character-inventory">
+                <div>✎ Sketchbook</div>
+                <div>⌨ Laptop</div>
+                <div>✧ Inspiration</div>
+                <div>⚄ Dice Set</div>
+                <div>♫ Headphones</div>
+            </div>
+
+            <h3>Special Abilities</h3>
+            <div class="character-traits">
+                <p><strong>Rapid Prototyping:</strong> Turns ideas into working experiments.</p>
+                <p><strong>Creative Multiclassing:</strong> Combines art, code, and storytelling.</p>
+                <p><strong>Curiosity:</strong> Always gaining experience in something new.</p>
+            </div>
+<h3>Legendary Achievements</h3>
+
+<div class="streak-achievement">
+    <div class="streak-owl"></div>
+
+    <div class="streak-info">
+        <span class="streak-label">DUOLINGO STREAK</span>
+        <div class="streak-number">
+            <span id="duo-streak">---</span>
+            <span class="streak-days">DAYS</span>
+        </div>
+        <p>Daily language-learning dedication.</p>
+    </div>
+</div>
+            <p class="character-sheet-footer">
+                ✦ Current Quest: Create something worth remembering. ✦
+            </p>
+
+            <h3>Personality & Lore</h3>
+
+<div class="character-personality">
+
+    <div class="personality-entry">
+        <h4>✦ Personality Traits</h4>
+        <p>Kind, Curious, Jack-of-all-trades</p>
+    </div>
+
+    <div class="personality-entry">
+        <h4>♡ Likes & Dislikes</h4>
+        <p><strong>Likes:</strong> Minecract, Geese, Bees, Purple, Macaroni and Cheese, Language</p>
+        <p><strong>Dislikes:</strong> Gluten</p>
+    </div>
+
+    <div class="personality-entry">
+        <h4>♜ Flaws</h4>
+        <p>Perfectionist, Overthinker, Start too many projects at once</p>
+    </div>
+
+    <div class="personality-entry">
+        <h4>📜 Character Lore</h4>
+        <p>I moved around a lot as a kid. As a result I have lots of experiences, friends, and interests. I also love to travel.</p>
+    </div>
+
+    <div class="personality-entry">
+        <h4>🌟 Fun Facts</h4>
+        <p>I can do card tricks. I can crochet.</p>
+    </div>
+
+</div>
+
+        </div>
+    </div>
+
+</div>
 </body>
 </html>
